@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Blood Donor Coordination</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#20263a}
+header{background:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000010;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold;color:#c5223b}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav button{border:0;background:none;font-size:14px;cursor:pointer;color:#444}
+nav button:hover{color:#c5223b}
+.hero{background:linear-gradient(120deg,#9e142c,#e34859);color:white;padding:65px 7%;text-align:center}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6}
+.btn{background:#c5223b;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;font-weight:bold}
+.hero .btn{background:white;color:#b51f36;margin:8px}
+main{max-width:1050px;margin:30px auto;padding:0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;margin:25px 0}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #00000009;margin-bottom:18px}
+.stat{text-align:center}
+.stat h2{color:#c5223b;font-size:30px;margin:8px}
+h2{margin-top:0}
+section.page{display:none}
+section.page.active{display:block}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;font-size:15px;background:white}
+label{font-size:14px;font-weight:bold}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.donor{border:1px solid #eee;border-radius:9px;padding:15px;margin:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.blood{background:#ffedf0;color:#c5223b;padding:10px;border-radius:8px;font-weight:bold}
+footer{text-align:center;padding:25px;background:#20263a;color:white;margin-top:40px}
+.notice{background:#fff5df;padding:13px;border-radius:8px;font-size:13px;color:#76551b;margin-top:15px}
+@media(max-width:600px){.hero h1{font-size:29px}.form-grid{grid-template-columns:1fr}header{padding:15px}nav{gap:10px}.donor{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">❤ LifeLink</div>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('donors')">Find Donors</button>
+<button onclick="showPage('register')">Register</button>
+<button onclick="showPage('request')">Blood Request</button>
+<button onclick="showPage('admin')">Dashboard</button>
+</nav>
+</header>
+
+<section id="home" class="page active">
+<div class="hero">
+<h1>Every Drop Can Save a Life.</h1>
+<p>A coordinated blood donor network connecting donors, NGOs, hospitals and blood banks.</p>
+<button class="btn" onclick="showPage('register')">Become a Donor</button>
+<button class="btn" onclick="showPage('request')">Request Blood</button>
+</div>
+<main>
+<div class="stats">
+<div class="card stat"><h2 id="totalDonors">3</h2>Registered Donors</div>
+<div class="card stat"><h2 id="totalRequests">1</h2>Blood Requests</div>
+<div class="card stat"><h2>3</h2>Partner NGOs</div>
+<div class="card stat"><h2>24/7</h2>Coordination</div>
+</div>
+<div class="card">
+<h2>How LifeLink works</h2>
+<p>1. Hospitals submit blood requirements.</p>
+<p>2. The system identifies compatible donors.</p>
+<p>3. NGOs coordinate with potential donors.</p>
+<p>4. Donors respond and hospitals verify suitability.</p>
+</div>
+<div class="notice">Demonstration prototype only. Sample data is used. For actual transfusions, contact a licensed blood bank.</div>
+</main>
+</section>
+
+<main>
+<section id="register" class="page">
+<div class="card">
+<h2>Donor Registration</h2>
+<form id="donorForm">
+<div class="form-grid">
+<div><label>Full Name</label><input id="dname" required placeholder="Enter your name"></div>
+<div><label>Age</label><input id="age" type="number" min="18" max="65" required placeholder="Age"></div>
+<div><label>Blood Group</label>
+<select id="blood" required>
+<option value="">Select blood group</option>
+<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+<option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+</select></div>
+<div><label>City</label><input id="city" required placeholder="e.g. Chandrapur"></div>
+</div>
+<label>Phone Number</label>
+<input id="phone" type="tel" required placeholder="Enter phone number">
+<label>Availability</label>
+<select id="available"><option>Available</option><option>Unavailable</option></select>
+<button class="btn" type="submit">Register Donor</button>
+</form>
+</div>
+</section>
+
+<section id="request" class="page">
+<div class="card">
+<h2>Hospital Blood Request</h2>
+<form id="requestForm">
+<label>Hospital Name</label>
+<input id="hospital" required placeholder="Enter hospital name">
+<div class="form-grid">
+<div><label>Required Blood Group</label>
+<select id="rgroup" required>
+<option value="">Select group</option>
+<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+<option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+</select></div>
+<div><label>Units Required</label><input id="units" type="number" min="1" required></div>
+</div>
+<label>City</label>
+<input id="rcity" required placeholder="Hospital city">
+<label>Urgency</label>
+<select id="urgency"><option>Normal</option><option>Urgent</option><option>Emergency</option></select>
+<button class="btn" type="submit">Submit Blood Request</button>
+</form>
+</div>
+</section>
+
+<section id="donors" class="page">
+<div class="card">
+<h2>Find Blood Donors</h2>
+<label>Filter by blood group</label>
+<select id="filter" onchange="renderDonors()">
+<option value="">All Blood Groups</option>
+<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+<option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+</select>
+<label>Search city</label>
+<input id="searchCity" placeholder="Enter city" oninput="renderDonors()">
+<div id="donorList"></div>
+</div>
+</section>
+
+<section id="admin" class="page">
+<div class="card">
+<h2>Central Coordination Dashboard</h2>
+<div class="stats">
+<div class="stat"><h2 id="adminDonors">3</h2>Donors</div>
+<div class="stat"><h2 id="adminRequests">1</h2>Requests</div>
+</div>
+<h3>Blood Requests</h3>
+<div id="requestList"></div>
+<h3>Registered Donors</h3>
+<div id="adminDonorList"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>LifeLink</strong>
+<p>Blood Donor Coordination and Management System</p>
+<p>Connecting people. Coordinating donations. Saving lives.</p>
+</footer>
+
+<script>
+let donors=[
+{name:"Rahul Patil",age:25,blood:"O+",city:"Chandrapur",phone:"DEMO-001",available:"Available"},
+{name:"Priya Sharma",age:24,blood:"B+",city:"Nagpur",phone:"DEMO-002",available:"Available"},
+{name:"Amit Deshmukh",age:29,blood:"A+",city:"Chandrapur",phone:"DEMO-003",available:"Unavailable"}
+];
+let requests=[
+{hospital:"Demo Hospital",blood:"O+",units:2,city:"Chandrapur",urgency:"Urgent",status:"Pending"}
+];
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+renderAll();
+window.scrollTo(0,0);
+}
+
+function renderDonors(){
+let group=document.getElementById('filter').value;
+let city=document.getElementById('searchCity').value.toLowerCase();
+let list=donors.filter(d=>(!group||d.blood===group)&&d.city.toLowerCase().includes(city));
+document.getElementById('donorList').innerHTML=list.length?list.map(d=>
+`<div class="donor"><div><strong>${d.name}</strong><br>${d.city} · ${d.available}</div><span class="blood">${d.blood}</span></div>`
+).join(''):"<p>No matching donors found.</p>";
+}
+
+function renderAll(){
+document.getElementById('totalDonors').textContent=donors.length;
+document.getElementById('adminDonors').textContent=donors.length;
+document.getElementById('totalRequests').textContent=requests.length;
+document.getElementById('adminRequests').textContent=requests.length;
+document.getElementById('adminDonorList').innerHTML=donors.map(d=>
+`<p>${d.name} | ${d.blood} | ${d.city} | ${d.available}</p>`).join('');
+document.getElementById('requestList').innerHTML=requests.map(r=>
+`<div class="donor"><div><strong>${r.hospital}</strong><br>${r.city} · ${r.units} units · ${r.urgency}<br>Status: ${r.status}</div><span class="blood">${r.blood}</span></div>`).join('');
+renderDonors();
+}
+
+document.getElementById('donorForm').addEventListener('submit',function(e){
+e.preventDefault();
+donors.push({
+name:document.getElementById('dname').value,
+age:document.getElementById('age').value,
+blood:document.getElementById('blood').value,
+city:document.getElementById('city').value,
+phone:document.getElementById('phone').value,
+available:document.getElementById('available').value
+});
+this.reset();
+renderAll();
+alert('Demo donor registered successfully!');
+showPage('donors');
+});
+
+document.getElementById('requestForm').addEventListener('submit',function(e){
+e.preventDefault();
+requests.push({
+hospital:document.getElementById('hospital').value,
+blood:document.getElementById('rgroup').value,
+units:document.getElementById('units').value,
+city:document.getElementById('rcity').value,
+urgency:document.getElementById('urgency').value,
+status:'Pending'
+});
+this.reset();
+renderAll();
+alert('Demo blood request submitted!');
+showPage('admin');
+});
+
+renderAll();
+</script>
+</body>
+</html>
