@@ -152,84 +152,175 @@ footer{text-align:center;padding:25px;background:#20263a;color:white;margin-top:
 </div>
 </section>
 </main>
-
 <footer>
 <strong>LifeLink</strong>
 <p>Blood Donor Coordination and Management System</p>
 <p>Connecting people. Coordinating donations. Saving lives.</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-let donors=[
-{name:"Rahul Patil",age:25,blood:"O+",city:"Chandrapur",phone:"DEMO-001",available:"Available"},
-{name:"Priya Sharma",age:24,blood:"B+",city:"Nagpur",phone:"DEMO-002",available:"Available"},
-{name:"Amit Deshmukh",age:29,blood:"A+",city:"Chandrapur",phone:"DEMO-003",available:"Unavailable"}
-];
-let requests=[
-{hospital:"Demo Hospital",blood:"O+",units:2,city:"Chandrapur",urgency:"Urgent",status:"Pending"}
-];
+  
+const SUPABASE_URL = 'https://iedactumukdsuxevwacs.supabase.co';
 
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-renderAll();
-window.scrollTo(0,0);
+const SUPABASE_KEY = 'sb_publishable_RFqW0wUhdTqw5vQP9SR0fw_fqS0v66-';
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let donors = [];
+let requests = [];
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active')
+  );
+  document.getElementById(id).classList.add('active');
+  renderAll();
+  window.scrollTo(0, 0);
 }
 
-function renderDonors(){
-let group=document.getElementById('filter').value;
-let city=document.getElementById('searchCity').value.toLowerCase();
-let list=donors.filter(d=>(!group||d.blood===group)&&d.city.toLowerCase().includes(city));
-document.getElementById('donorList').innerHTML=list.length?list.map(d=>
-`<div class="donor"><div><strong>${d.name}</strong><br>${d.city} · ${d.available}</div><span class="blood">${d.blood}</span></div>`
-).join(''):"<p>No matching donors found.</p>";
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[c]);
 }
 
-function renderAll(){
-document.getElementById('totalDonors').textContent=donors.length;
-document.getElementById('adminDonors').textContent=donors.length;
-document.getElementById('totalRequests').textContent=requests.length;
-document.getElementById('adminRequests').textContent=requests.length;
-document.getElementById('adminDonorList').innerHTML=donors.map(d=>
-`<p>${d.name} | ${d.blood} | ${d.city} | ${d.available}</p>`).join('');
-document.getElementById('requestList').innerHTML=requests.map(r=>
-`<div class="donor"><div><strong>${r.hospital}</strong><br>${r.city} · ${r.units} units · ${r.urgency}<br>Status: ${r.status}</div><span class="blood">${r.blood}</span></div>`).join('');
-renderDonors();
+async function loadData() {
+  const [donorResult, requestResult] = await Promise.all([
+    db.from('donors')
+      .select('id,full_name,age,blood_group,city,available,created_at'),
+    db.from('blood_requests')
+      .select('*')
+      .order('created_at', { ascending: false })
+  ]);
+
+  if (donorResult.error || requestResult.error) {
+    console.error(donorResult.error, requestResult.error);
+    alert('Could not load data. Check Supabase RLS policies.');
+    return;
+  }
+
+  donors = donorResult.data || [];
+  requests = requestResult.data || [];
+  renderAll();
 }
 
-document.getElementById('donorForm').addEventListener('submit',function(e){
-e.preventDefault();
-donors.push({
-name:document.getElementById('dname').value,
-age:document.getElementById('age').value,
-blood:document.getElementById('blood').value,
-city:document.getElementById('city').value,
-phone:document.getElementById('phone').value,
-available:document.getElementById('available').value
-});
-this.reset();
-renderAll();
-alert('Demo donor registered successfully!');
-showPage('donors');
+function renderDonors() {
+  const group = document.getElementById('filter').value;
+  const city = document.getElementById('searchCity').value.toLowerCase();
+
+  const list = donors.filter(d =>
+    (!group || d.blood_group === group) &&
+    d.city.toLowerCase().includes(city)
+  );
+
+  document.getElementById('donorList').innerHTML =
+    list.length ? list.map(d => `
+      <div class="donor">
+        <div>
+          <strong>${escapeHTML(d.full_name)}</strong><br>
+          ${escapeHTML(d.city)} ·
+          ${d.available ? 'Available' : 'Unavailable'}
+        </div>
+        <span class="blood">${escapeHTML(d.blood_group)}</span>
+      </div>
+    `).join('') : '<p>No matching donors found.</p>';
+}
+
+function renderAll() {
+  document.getElementById('totalDonors').textContent = donors.length;
+  document.getElementById('adminDonors').textContent = donors.length;
+  document.getElementById('totalRequests').textContent = requests.length;
+  document.getElementById('adminRequests').textContent = requests.length;
+
+  document.getElementById('adminDonorList').innerHTML =
+    donors.map(d => `
+      <p>${escapeHTML(d.full_name)} |
+      ${escapeHTML(d.blood_group)} |
+      ${escapeHTML(d.city)} |
+      ${d.available ? 'Available' : 'Unavailable'}</p>
+    `).join('');
+
+  document.getElementById('requestList').innerHTML =
+    requests.map(r => `
+      <div class="donor">
+        <div>
+          <strong>${escapeHTML(r.hospital_name)}</strong><br>
+          ${escapeHTML(r.city)} · ${r.units} units ·
+          ${escapeHTML(r.urgency)}<br>
+          Status: ${escapeHTML(r.status)}
+        </div>
+        <span class="blood">${escapeHTML(r.blood_group)}</span>
+      </div>
+    `).join('');
+
+  renderDonors();
+}
+
+// REGISTER DONOR
+document.getElementById('donorForm')
+.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const donor = {
+    full_name: document.getElementById('dname').value.trim(),
+    age: Number(document.getElementById('age').value),
+    blood_group: document.getElementById('blood').value,
+    city: document.getElementById('city').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    available: document.getElementById('available').value.toLowerCase() === 'available'
+  };
+
+  const { error } = await db.from('donors').insert(donor);
+
+  if (error) {
+    alert('Donor registration failed: ' + error.message);
+    return;
+  }
+
+  this.reset();
+  await loadData();
+  alert('Donor registered successfully!');
+  showPage('donors');
 });
 
-document.getElementById('requestForm').addEventListener('submit',function(e){
-e.preventDefault();
-requests.push({
-hospital:document.getElementById('hospital').value,
-blood:document.getElementById('rgroup').value,
-units:document.getElementById('units').value,
-city:document.getElementById('rcity').value,
-urgency:document.getElementById('urgency').value,
-status:'Pending'
-});
-this.reset();
-renderAll();
-alert('Demo blood request submitted!');
-showPage('admin');
+// SUBMIT BLOOD REQUEST
+document.getElementById('requestForm')
+.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const request = {
+    hospital_name: document.getElementById('hospital').value.trim(),
+    blood_group: document.getElementById('rgroup').value,
+    units: Number(document.getElementById('units').value),
+    city: document.getElementById('rcity').value.trim(),
+    urgency: document.getElementById('urgency').value,
+    status: 'Pending'
+  };
+
+  const { error } = await db.from('blood_requests').insert(request);
+
+  if (error) {
+    alert('Request submission failed: ' + error.message);
+    return;
+  }
+
+  this.reset();
+  await loadData();
+  alert('Blood request submitted successfully!');
+  showPage('admin');
 });
 
-renderAll();
+// INITIAL LOAD
+loadData();
+  
 </script>
 </body>
 </html>
