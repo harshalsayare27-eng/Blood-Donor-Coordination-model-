@@ -6,34 +6,235 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LifeLink | Blood Donor Coordination</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#20263a}
-header{background:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000010;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold;color:#c5223b}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav button{border:0;background:none;font-size:14px;cursor:pointer;color:#444}
-nav button:hover{color:#c5223b}
-.hero{background:linear-gradient(120deg,#9e142c,#e34859);color:white;padding:65px 7%;text-align:center}
-.hero h1{font-size:38px;margin:0 0 15px}
-.hero p{font-size:17px;line-height:1.6}
-.btn{background:#c5223b;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;font-weight:bold}
-.hero .btn{background:white;color:#b51f36;margin:8px}
-main{max-width:1050px;margin:30px auto;padding:0 18px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;margin:25px 0}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #00000009;margin-bottom:18px}
-.stat{text-align:center}
-.stat h2{color:#c5223b;font-size:30px;margin:8px}
-h2{margin-top:0}
-section.page{display:none}
-section.page.active{display:block}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;font-size:15px;background:white}
-label{font-size:14px;font-weight:bold}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.donor{border:1px solid #eee;border-radius:9px;padding:15px;margin:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.blood{background:#ffedf0;color:#c5223b;padding:10px;border-radius:8px;font-weight:bold}
-footer{text-align:center;padding:25px;background:#20263a;color:white;margin-top:40px}
-.notice{background:#fff5df;padding:13px;border-radius:8px;font-size:13px;color:#76551b;margin-top:15px}
-@media(max-width:600px){.hero h1{font-size:29px}.form-grid{grid-template-columns:1fr}header{padding:15px}nav{gap:10px}.donor{flex-wrap:wrap}}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --red: #a51d36;
+  --red-dark: #7f172b;
+  --cream: #f8f7f5;
+  --white: #ffffff;
+  --ink: #24242b;
+  --muted: #777782;
+  --border: #ece9e6;
+  --shadow: 0 12px 35px rgba(35, 25, 30, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--white);
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: -1px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+  color: #555;
+  padding: 10px 13px;
+  border-radius: 25px;
+}
+
+nav button:hover {
+  background: #f9e9ed;
+  color: var(--red);
+}
+
+.hero {
+  background: linear-gradient(120deg, #7f172b, #b52b48);
+  color: white;
+  padding: 90px 7%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.15;
+  margin: 0 0 18px;
+  letter-spacing: -1.5px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 720px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+
+button {
+  transition: 0.2s ease;
+}
+
+.btn {
+  background: white;
+  color: var(--red-dark);
+  border: 0;
+  padding: 14px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 7px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+main {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat h2 {
+  color: var(--red);
+  font-size: 34px;
+  margin: 5px 0;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+section.page {
+  display: none;
+}
+
+section.page.active {
+  display: block;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.donor {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 12px 0;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+.blood {
+  display: inline-block;
+  background: #fbe9ed;
+  color: var(--red);
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  background: #202332;
+  color: white;
+  margin-top: 45px;
+}
+
+.notice {
+  background: #fff7e8;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #76551b;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 65px 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  
 </style>
 </head>
 <body>
