@@ -251,27 +251,76 @@ footer {
 </header>
 
 <section id="home" class="page active">
-<div class="hero">
-<h1>Every Drop Can Save a Life.</h1>
-<p>A coordinated blood donor network connecting donors, NGOs, hospitals and blood banks.</p>
-<button class="btn" onclick="showPage('register')">Become a Donor</button>
-<button class="btn" onclick="showPage('request')">Request Blood</button>
+
+<div class="hero" style="display:grid;grid-template-columns:1.2fr 0.8fr;align-items:center;gap:35px;text-align:left;padding:75px 8%;background:linear-gradient(120deg,#76182d,#b52b48);">
+  <div>
+    <p style="font-size:13px;letter-spacing:3px;font-weight:bold;">THE LIFELINE NETWORK</p>
+    <h1 style="font-size:clamp(36px,5vw,58px);line-height:1.1;margin:15px 0;">A little help.<br>A lifetime of hope.</h1>
+    <p style="font-size:18px;max-width:550px;">Connecting blood donors, hospitals and communities to make lifesaving support easier to find.</p>
+    <button class="btn" onclick="showPage('register')">Become a Donor</button>
+    <button class="btn" onclick="showPage('request')">Request Blood</button>
+  </div>
+
+  <div style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:28px;padding:35px;text-align:center;">
+    <div style="font-size:100px;line-height:1.2;">♥</div>
+    <h2 style="color:white;font-size:25px;">One network.<br>Many lives.</h2>
+    <p style="color:#ffe8ed;">Donors · NGOs · Hospitals · Blood Banks</p>
+  </div>
 </div>
+
 <main>
-<div class="stats">
-<div class="card stat"><h2 id="totalDonors">3</h2>Registered Donors</div>
-<div class="card stat"><h2 id="totalRequests">1</h2>Blood Requests</div>
-<div class="card stat"><h2>3</h2>Partner NGOs</div>
-<div class="card stat"><h2>24/7</h2>Coordination</div>
-</div>
-<div class="card">
-<h2>How LifeLink works</h2>
-<p>1. Hospitals submit blood requirements.</p>
-<p>2. The system identifies compatible donors.</p>
-<p>3. NGOs coordinate with potential donors.</p>
-<p>4. Donors respond and hospitals verify suitability.</p>
-</div>
-<div class="notice">Demonstration prototype only. Sample data is used. For actual transfusions, contact a licensed blood bank.</div>
+  <div class="stats">
+    <div class="card stat">
+      <h2 id="totalDonors">0</h2>
+      Registered Donors
+    </div>
+
+    <div class="card stat">
+      <h2 id="totalRequests">0</h2>
+      Blood Requests
+    </div>
+
+    <div class="card stat">
+      <h2>3</h2>
+      Partner NGOs
+    </div>
+
+    <div class="card stat">
+      <h2>24/7</h2>
+      Coordination
+    </div>
+  </div>
+
+  <div class="card" style="padding:35px;">
+    <p style="color:#a51d36;font-weight:bold;letter-spacing:2px;font-size:12px;">HOW IT WORKS</p>
+    <h2 style="font-size:30px;">Every connection matters.</h2>
+
+    <div class="form-grid">
+      <div>
+        <h3>01 · Hospitals</h3>
+        <p>Submit blood requirements through a coordinated request system.</p>
+      </div>
+
+      <div>
+        <h3>02 · Donors</h3>
+        <p>Find potential donors based on blood group and location.</p>
+      </div>
+
+      <div>
+        <h3>03 · NGOs</h3>
+        <p>Help coordinate communication with potential donors.</p>
+      </div>
+
+      <div>
+        <h3>04 · Coordination</h3>
+        <p>Donors respond and hospitals verify suitability.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice">
+    Demonstration prototype only. For actual transfusions, contact a licensed blood bank.
+  </div>
 </main>
 </section>
 
