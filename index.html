@@ -778,18 +778,27 @@ function renderAll() {
     `).join('');
 
   document.getElementById('requestList').innerHTML =
-    requests.map(r => `
-      <div class="donor">
-        <div>
-          <strong>${escapeHTML(r.hospital_name)}</strong><br>
-          ${escapeHTML(r.city)} · ${r.units} units ·
-          ${escapeHTML(r.urgency)}<br>
-          Status: ${escapeHTML(r.status)}
-        </div>
-        <span class="blood">${escapeHTML(r.blood_group)}</span>
+  requests.map(r => `
+    <div class="donor">
+      <div>
+        <strong>${escapeHTML(r.hospital_name)}</strong><br>
+        ${escapeHTML(r.city)} · ${r.units} units ·
+        ${escapeHTML(r.urgency)}<br>
+        Status: ${escapeHTML(r.status)}
       </div>
-    `).join('');
 
+      <span class="blood">${escapeHTML(r.blood_group)}</span>
+
+      <div style="margin-top:12px">
+        <button onclick="respondToRequest('${r.id}', 'Accepted')">
+          Accept
+        </button>
+        <button onclick="respondToRequest('${r.id}', 'Declined')">
+          Decline
+        </button>
+      </div>
+    </div>
+  `).join('');
   renderDonors();
 }
 
@@ -846,7 +855,25 @@ document.getElementById('requestForm')
   alert('Blood request submitted successfully!');
   showPage('admin');
 });
+// SAVE DONOR RESPONSE
+async function respondToRequest(requestId, response) {
+  const donorId = prompt('Enter your registered donor ID:');
 
+  if (!donorId) return;
+
+  const { error } = await db.from('donor_responses').insert({
+    donor_id: donorId.trim(),
+    request_id: requestId,
+    response: response
+  });
+
+  if (error) {
+    alert('Response failed: ' + error.message);
+    return;
+  }
+
+  alert('Your response has been recorded: ' + response);
+}
 // INITIAL LOAD
 loadData();
   
