@@ -502,17 +502,32 @@ footer {
 </section>
 
 <section id="donors" class="page">
-<div class="card">
-<h2>Find Blood Donors</h2>
-<label>Filter by blood group</label>
-<select id="filter" onchange="renderDonors()">
-<option value="">All Blood Groups</option>
-<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-<option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-</select>
-<label>Search city</label>
-<input id="searchCity" placeholder="Enter city" oninput="renderDonors()">
-<div id="donorList"></div>
+<div class="card donor-search-card">
+  <div class="donor-heading">
+    <p class="section-label">LIFELINE DONOR NETWORK</p>
+    <h2>Find a blood donor</h2>
+    <p>Search our registered donor network by blood group and city.</p>
+  </div>
+
+  <div class="donor-filters">
+    <div>
+      <label>Blood group</label>
+      <select id="filter" onchange="renderDonors()">
+        <option value="">All Blood Groups</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option>
+        <option>O+</option><option>O-</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Search by city</label>
+      <input id="searchCity" placeholder="Enter city" oninput="renderDonors()">
+    </div>
+  </div>
+
+  <div id="donorList"></div>
 </div>
 </section>
 
