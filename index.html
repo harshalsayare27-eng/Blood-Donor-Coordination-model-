@@ -861,18 +861,29 @@ async function respondToRequest(requestId, response) {
 
   if (!donorId) return;
 
-  const { error } = await db.from('donor_responses').insert({
+  const { error: responseError } = await db.from('donor_responses').insert({
     donor_id: donorId.trim(),
     request_id: requestId,
     response: response
   });
 
-  if (error) {
-    alert('Response failed: ' + error.message);
+  if (responseError) {
+    alert('Response failed: ' + responseError.message);
     return;
   }
 
-  alert('Your response has been recorded: ' + response);
+  const { error: statusError } = await db
+    .from('blood_requests')
+    .update({ status: response })
+    .eq('id', requestId);
+
+  if (statusError) {
+    alert('Response saved, but status update failed: ' + statusError.message);
+    return;
+  }
+
+  await loadData();
+  alert('Response recorded and request status updated: ' + response);
 }
 // INITIAL LOAD
 loadData();
