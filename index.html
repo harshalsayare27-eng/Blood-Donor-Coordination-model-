@@ -454,26 +454,57 @@ footer {
 
 <main>
 <section id="register" class="page">
-<div class="card">
-<h2>Donor Registration</h2>
-<form id="donorForm">
-<div class="form-grid">
-<div><label>Full Name</label><input id="dname" required placeholder="Enter your name"></div>
-<div><label>Age</label><input id="age" type="number" min="18" max="65" required placeholder="Age"></div>
-<div><label>Blood Group</label>
-<select id="blood" required>
-<option value="">Select blood group</option>
-<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-<option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-</select></div>
-<div><label>City</label><input id="city" required placeholder="e.g. Chandrapur"></div>
-</div>
-<label>Phone Number</label>
-<input id="phone" type="tel" required placeholder="Enter phone number">
-<label>Availability</label>
-<select id="available"><option>Available</option><option>Unavailable</option></select>
-<button class="btn" type="submit">Register Donor</button>
-</form>
+<div class="card donor-search-card">
+  <div class="donor-heading">
+    <p class="section-label">JOIN THE LIFELINE NETWORK</p>
+    <h2>Become a blood donor</h2>
+    <p>Your one registration could help save someone's life.</p>
+  </div>
+
+  <form id="donorForm">
+    <div class="form-grid">
+      <div>
+        <label>Full Name</label>
+        <input id="dname" required placeholder="Enter your full name">
+      </div>
+
+      <div>
+        <label>Age</label>
+        <input id="age" type="number" min="18" max="65" required placeholder="Enter your age">
+      </div>
+
+      <div>
+        <label>Blood Group</label>
+        <select id="blood" required>
+          <option value="">Select blood group</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+      </div>
+
+      <div>
+        <label>City</label>
+        <input id="city" required placeholder="e.g. Chandrapur">
+      </div>
+
+      <div>
+        <label>Phone Number</label>
+        <input id="phone" type="tel" required placeholder="Enter phone number">
+      </div>
+
+      <div>
+        <label>Availability</label>
+        <select id="available">
+          <option>Available</option>
+          <option>Unavailable</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn" type="submit">Register as a Donor →</button>
+  </form>
 </div>
 </section>
 
