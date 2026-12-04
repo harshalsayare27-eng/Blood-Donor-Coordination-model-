@@ -356,7 +356,72 @@ footer {
     gap: 12px;
     font-size: 12px;
   }
+}/* LIFELINE PREMIUM DESIGN */
+:root {
+  --red: #A51D36;
+  --red-dark: #79172D;
+  --ink: #24272B;
+  --muted: #777D82;
+  --white: #FFFFFF;
 }
+
+body {
+  background: #F8F7F5;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+header {
+  background: rgba(255,255,255,0.96);
+  border: 1px solid #E9E7E4;
+  box-shadow: 0 8px 30px rgba(20,20,20,0.07);
+}
+
+.logo {
+  color: var(--red);
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+button, .btn {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(165,29,54,0.16);
+}
+
+.card, .donor {
+  border: 1px solid #EAE7E3;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(30,30,30,0.05);
+}
+
+input, select {
+  border: 1px solid #DEDAD6;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+input:focus, select:focus {
+  outline: 2px solid rgba(165,29,54,0.18);
+  border-color: var(--red);
+}
+
+footer {
+  background: #24272F;
+}
+
+@media (max-width: 700px) {
+  header {
+    width: 96%;
+    left: 2%;
+    padding: 12px;
+  }
+}
+  
 
 </style>
 </head>
