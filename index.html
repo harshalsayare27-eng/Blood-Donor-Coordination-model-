@@ -509,27 +509,54 @@ footer {
 </section>
 
 <section id="request" class="page">
-<div class="card">
-<h2>Hospital Blood Request</h2>
-<form id="requestForm">
-<label>Hospital Name</label>
-<input id="hospital" required placeholder="Enter hospital name">
-<div class="form-grid">
-<div><label>Required Blood Group</label>
-<select id="rgroup" required>
-<option value="">Select group</option>
-<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-<option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-</select></div>
-<div><label>Units Required</label><input id="units" type="number" min="1" required></div>
-</div>
-<label>City</label>
-<input id="rcity" required placeholder="Hospital city">
-<label>Urgency</label>
-<select id="urgency"><option>Normal</option><option>Urgent</option><option>Emergency</option></select>
-<button class="btn" type="submit">Submit Blood Request</button>
-</form>
-</div>
+  <div class="card donor-search-card">
+    <div class="donor-heading">
+      <p class="section-label">HOSPITAL PARTNERS</p>
+      <h2>Request blood support</h2>
+      <p>Submit a blood requirement to coordinate with our donor network.</p>
+    </div>
+
+    <form id="requestForm">
+      <div class="form-grid">
+        <div>
+          <label>Hospital Name</label>
+          <input id="hospital" required placeholder="Enter hospital name">
+        </div>
+
+        <div>
+          <label>Required Blood Group</label>
+          <select id="rgroup" required>
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Units Required</label>
+          <input id="units" type="number" min="1" required placeholder="Number of units">
+        </div>
+
+        <div>
+          <label>City</label>
+          <input id="rcity" required placeholder="Hospital city">
+        </div>
+
+        <div>
+          <label>Urgency</label>
+          <select id="urgency">
+            <option>Normal</option>
+            <option>Urgent</option>
+            <option>Emergency</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn" type="submit">Submit Blood Request →</button>
+    </form>
+  </div>
 </section>
 
 <section id="donors" class="page">
