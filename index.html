@@ -423,6 +423,116 @@ footer {
 }
   
 
+/* LIFELINE - MINIMAL PREMIUM REDESIGN */
+
+:root {
+  --red: #A51D36;
+  --red-dark: #79172D;
+  --ink: #24272B;
+  --muted: #777D82;
+  --white: #FFFFFF;
+  --glass: #FFFFFF;
+  --border: #E9E7E4;
+  --shadow: 0 12px 35px rgba(20,20,20,0.07);
+}
+
+body {
+  background: #F8F7F5;
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+header {
+  position: sticky;
+  top: 10px;
+  left: auto;
+  width: 94%;
+  margin: 10px auto 24px;
+  padding: 16px 24px;
+  background: rgba(255,255,255,0.94);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+h1, h2, h3 {
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: 1.8rem; }
+
+p {
+  color: #62676D;
+}
+
+button, .btn {
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+button:hover, .btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+.card, .donor, section {
+  border-radius: 18px;
+}
+
+.card, .donor {
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 25px rgba(20,20,20,0.045);
+  padding: 24px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #DEDAD6;
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(165,29,54,0.15);
+  border-color: var(--red);
+}
+
+footer {
+  background: #24272B;
+  color: white;
+  padding: 30px 20px;
+}
+
+@media (max-width: 700px) {
+  header {
+    position: relative;
+    width: 94%;
+    left: auto;
+    top: auto;
+    padding: 14px;
+  }
+
+  h1 { font-size: 2rem; }
+
+  .card, .donor {
+    padding: 18px;
+  }
+}
+  
 </style>
 </head>
 <body>
