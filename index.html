@@ -943,8 +943,8 @@ document.getElementById('donorForm')
     blood_group: document.getElementById('blood').value,
     city: document.getElementById('city').value.trim(),
     phone: document.getElementById('phone').value.trim(),
-    available: document.getElementById('available').value.toLowerCase() === 'available'
-  };
+available: document.getElementById('available').value.toLowerCase() === 'available',
+next_eligible_date: document.getElementById('nextEligibleDate').value || null
 
   const { error } = await db.from('donors').insert(donor);
 
