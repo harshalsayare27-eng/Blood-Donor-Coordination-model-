@@ -852,7 +852,7 @@ function escapeHTML(value) {
 async function loadData() {
   const [donorResult, requestResult] = await Promise.all([
     db.from('donors')
-      .select('id,full_name,age,blood_group,city,available,created_at'),
+      .select('id,full_name,age,blood_group,city,available,created_at,last_donation_date,next_eligible_date'),
     db.from('blood_requests')
       .select('*')
       .order('created_at', { ascending: false })
