@@ -873,10 +873,14 @@ function renderDonors() {
   const group = document.getElementById('filter').value;
   const city = document.getElementById('searchCity').value.toLowerCase();
 
-  const list = donors.filter(d =>
+  const today = new Date().toISOString().split('T')[0];
+
+const list = donors.filter(d =>
+    d.available === true &&
+    (!d.next_eligible_date || d.next_eligible_date <= today) &&
     (!group || d.blood_group === group) &&
-    d.city.toLowerCase().includes(city)
-  );
+    (d.city || '').toLowerCase().includes(city)
+);
 
   document.getElementById('donorList').innerHTML =
     list.length ? list.map(d => `
