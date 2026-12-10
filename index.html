@@ -860,7 +860,10 @@ async function loadData() {
 
   if (donorResult.error || requestResult.error) {
     console.error(donorResult.error, requestResult.error);
-    alert('Could not load data. Check Supabase RLS policies.');
+    alert(JSON.stringify({
+  donors: donorResult.error,
+  requests: requestResult.error
+}, null, 2));
     return;
   }
 
