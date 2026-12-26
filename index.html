@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,859 +5,520 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LifeLine | Blood Donor Coordination</title>
 <style>
-
-* {
-  box-sizing: border-box;
-}
-
-:root {
-  --red: #a51d36;
-  --red-dark: #79172d;
-  --ink: #24272b;
-  --muted: #777d82;
-  --white: #ffffff;
-  --glass: rgba(255,255,255,0.22);
-  --border: rgba(255,255,255,0.35);
-  --shadow: 0 12px 35px rgba(20,25,30,0.12);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f6f7;
-  color: var(--ink);
-  line-height: 1.6;
-}
-
-header {
-  position: absolute;
-  top: 16px;
-  left: 3%;
-  width: 94%;
-  z-index: 100;
-  padding: 13px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  background: rgba(255,255,255,0.22);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255,255,255,0.35);
-  border-radius: 22px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: var(--red);
-}
-
-nav {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-nav button {
-  border: 0;
-  background: transparent;
-  padding: 10px 15px;
-  border-radius: 30px;
-  font-size: 14px;
-  cursor: pointer;
-  color: #333;
-}
-
-nav button:hover {
-  background: rgba(255,255,255,0.5);
-  color: var(--red);
-}
-
-.hero {
-  min-height: 620px;
-  padding: 150px 7% 80px;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, rgba(20,28,35,0.62), rgba(20,28,35,0.12)),
-    url('Lifeline-new-hero.webp') center/cover no-repeat;
-  color: white;
-  border-radius: 0;
-}
-
-.hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(38px, 6vw, 68px);
-  line-height: 1.08;
-  max-width: 650px;
-  margin: 12px 0 20px;
-}
-
-.hero p {
-  font-size: 18px;
-  max-width: 520px;
-  line-height: 1.6;
-}
-
-.btn {
-  display: inline-block;
-  background: white;
-  color: var(--red-dark);
-  border: 1px solid white;
-  padding: 14px 24px;
-  margin: 12px 8px 0 0;
-  border-radius: 40px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.hero .btn:last-child {
-  background: var(--red);
-  color: white;
-  border-color: var(--red);
-}
-
-main {
-  max-width: 1200px;
-  margin: 45px auto;
-  padding: 0 22px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-  gap: 18px;
-  margin: 25px 0;
-}
-
-.card {
-  background: rgba(255,255,255,0.78);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255,255,255,0.8);
-  border-radius: 22px;
-  padding: 25px;
-  box-shadow: var(--shadow);
-  margin-bottom: 20px;
-}
-
-.stat {
-  text-align: center;
-}
-
-.stat h2 {
-  color: var(--red);
-  font-size: 32px;
-  margin: 5px;
-}
-
-h2 {
-  margin-top: 0;
-}
-
-section.page {
-  display: none;
-}
-
-section.page.active {
-  display: block;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0 15px;
-  border: 1px solid #dedfe2;
-  border-radius: 10px;
-  font-size: 15px;
-  background: white;
-}
-
-label {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.donor {
-  background: rgba(255,255,255,0.85);
-  border: 1px solid #eee;
-  border-radius: 15px;
-  padding: 18px;
-  margin: 12px 0;
-}
-
-.blood {
-  background: #fff0f2;
-  color: var(--red);
-  padding: 8px 12px;
-  border-radius: 20px;
-  font-weight: bold;
-}
-
-.notice {
-  background: #fff8e9;
-  padding: 15px;
-  border-radius: 12px;
-  font-size: 13px;
-  color: #76551b;
-  margin-top: 20px;
-}
-
-footer {
-  text-align: center;
-  padding: 35px 20px;
-  background: #252b34;
-  color: white;
-  margin-top: 45px;
-}
-
-@media(max-width:700px) {
+  * { box-sizing: border-box; }
+  :root {
+    --red: #A51D36;
+    --red-dark: #79172D;
+    --ink: #24272B;
+    --muted: #62676D;
+    --bg: #F8F7F5;
+    --border: #E9E7E4;
+    --shadow: 0 10px 30px rgba(20,20,20,0.06);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
   header {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 100%;
-    border-radius: 0;
-    justify-content: center;
-    background: rgba(255,255,255,0.92);
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  nav button {
-    padding: 8px;
-    font-size: 12px;
-  }
-
-  .hero {
-    min-height: 560px;
-    padding: 70px 25px;
-    background-position: center;
-  }
-
-  .hero h1 {
-    font-size: 40px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-}
-  
-/* LIFELINE HOMEPAGE HERO */
-.hero-image {
-  position: relative;
-  min-height: 780px;
-  padding: 150px 4% 90px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    linear-gradient(90deg, rgba(20,25,29,.72), rgba(20,25,29,.12)),
-    url('Lifeline-new-hero.webp') center/cover no-repeat;
-  color: white;
-  overflow: hidden;
-}
-
-.hero-content {
-    max-width: 680px;
-    position: relative;
-    z-index: 2;
-    margin-left: 0;
-    text-align: left;
-}
-
-.hero-label {
-  font-size: 13px;
-  letter-spacing: 3px;
-  font-weight: bold;
-  color: white;
-}
-
-.hero-image h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(42px, 6vw, 76px);
-  line-height: 1.02;
-  margin: 25px 0;
-  color: white;
-}
-
-.hero-description {
-  font-size: 20px;
-  max-width: 650px;
-  color: white;
-  margin-bottom: 35px;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.hero-light {
-  background: white;
-  color: #292929;
-  border-radius: 40px;
-  padding: 17px 28px;
-}
-
-.hero-red {
-  background: #a51d36;
-  color: white;
-  border-radius: 40px;
-  padding: 17px 28px;
-}
-
-.hero-bottom {
-  position: absolute;
-  bottom: 35px;
-  left: 4%;
-  right: 4%;
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-  color: white;
-  font-size: 14px;
-}
-
-@media (max-width: 700px) {
-  .hero-image {
-    min-height: 720px;
-    padding: 130px 24px 100px;
-    background-position: 60% center;
-  }
-
-  .hero-image h1 {
-    font-size: 43px;
-  }
-
-  .hero-description {
-    font-size: 17px;
-  }
-
-  .hero-bottom {
-    gap: 12px;
-    font-size: 12px;
-  }
-}/* LIFELINE PREMIUM DESIGN */
-:root {
-  --red: #A51D36;
-  --red-dark: #79172D;
-  --ink: #24272B;
-  --muted: #777D82;
-  --white: #FFFFFF;
-}
-
-body {
-  background: #F8F7F5;
-  color: var(--ink);
-  font-family: "Segoe UI", Arial, sans-serif;
-}
-
-header {
-  background: rgba(255,255,255,0.96);
-  border: 1px solid #E9E7E4;
-  box-shadow: 0 8px 30px rgba(20,20,20,0.07);
-}
-
-.logo {
-  color: var(--red);
-  font-weight: 750;
-  letter-spacing: -0.5px;
-}
-
-button, .btn {
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-button:hover, .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(165,29,54,0.16);
-}
-
-.card, .donor {
-  border: 1px solid #EAE7E3;
-  border-radius: 22px;
-  box-shadow: 0 12px 30px rgba(30,30,30,0.05);
-}
-
-input, select {
-  border: 1px solid #DEDAD6;
-  border-radius: 12px;
-  background: #FFFFFF;
-}
-
-input:focus, select:focus {
-  outline: 2px solid rgba(165,29,54,0.18);
-  border-color: var(--red);
-}
-
-footer {
-  background: #24272F;
-}
-
-@media (max-width: 700px) {
-  header {
-    width: 96%;
-    left: 2%;
-    padding: 12px;
-  }
-}
-  
-
-/* LIFELINE - MINIMAL PREMIUM REDESIGN */
-
-:root {
-  --red: #A51D36;
-  --red-dark: #79172D;
-  --ink: #24272B;
-  --muted: #777D82;
-  --white: #FFFFFF;
-  --glass: #FFFFFF;
-  --border: #E9E7E4;
-  --shadow: 0 12px 35px rgba(20,20,20,0.07);
-}
-
-body {
-  background: #F8F7F5;
-  color: var(--ink);
-  font-family: Inter, Arial, sans-serif;
-  line-height: 1.65;
-}
-
-header {
-  position: sticky;
-  top: 10px;
-  left: auto;
-  width: 94%;
-  margin: 10px auto 24px;
-  padding: 16px 24px;
-  background: rgba(255,255,255,0.94);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
-}
-
-h1, h2, h3 {
-  color: var(--ink);
-  letter-spacing: -0.5px;
-  line-height: 1.25;
-}
-
-h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
-h2 { font-size: 1.8rem; }
-
-p {
-  color: #62676D;
-}
-
-button, .btn {
-  background: var(--red);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 20px;
-  font-weight: 600;
-  transition: 0.2s ease;
-}
-
-button:hover, .btn:hover {
-  background: var(--red-dark);
-  transform: translateY(-2px);
-}
-
-.card, .donor, section {
-  border-radius: 18px;
-}
-
-.card, .donor {
-  background: white;
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 25px rgba(20,20,20,0.045);
-  padding: 24px;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid #DEDAD6;
-  border-radius: 10px;
-  background: white;
-  color: var(--ink);
-  font: inherit;
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: 2px solid rgba(165,29,54,0.15);
-  border-color: var(--red);
-}
-
-footer {
-  background: #24272B;
-  color: white;
-  padding: 30px 20px;
-}
-
-@media (max-width: 700px) {
-  header {
-    position: relative;
+    position: sticky;
+    top: 10px;
     width: 94%;
-    left: auto;
-    top: auto;
-    padding: 14px;
+    max-width: 1200px;
+    margin: 10px auto 20px;
+    z-index: 100;
+    padding: 14px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
   }
-
-  h1 { font-size: 2rem; }
-
-  .card, .donor {
+  .logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--red);
+    letter-spacing: -0.5px;
+  }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav button {
+    border: 0;
+    background: transparent;
+    padding: 9px 14px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--ink);
+    transition: 0.2s ease;
+  }
+  nav button:hover, nav button.active-nav {
+    background: #fff0f2;
+    color: var(--red);
+  }
+  .hero-image {
+    position: relative;
+    min-height: 620px;
+    padding: 100px 6% 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      linear-gradient(90deg, rgba(20,25,29,0.78), rgba(20,25,29,0.22)),
+      url('Lifeline-new-hero.webp') center/cover no-repeat;
+    color: #fff;
+  }
+  .hero-content { max-width: 650px; }
+  .hero-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #ffdce2;
+  }
+  .hero-image h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.05;
+    margin: 18px 0;
+    color: #fff;
+  }
+  .hero-description {
+    font-size: 18px;
+    max-width: 560px;
+    color: #f3f3f3;
+    margin-bottom: 28px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-light { background: #fff; color: var(--red-dark); border-radius: 40px; }
+  .btn-light:hover { background: #fff0f2; }
+  .btn-round { border-radius: 40px; }
+  .hero-bottom {
+    margin-top: 48px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: #f5f5f5;
+  }
+  main {
+    max-width: 1160px;
+    margin: 32px auto;
+    padding: 0 20px;
+  }
+  section.page { display: none; }
+  section.page.active { display: block; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .stat { text-align: center; }
+  .stat h2 { color: var(--red); font-size: 32px; margin: 0 0 4px; }
+  .section-label {
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  h2 { margin-top: 0; font-size: 1.75rem; }
+  p { color: var(--muted); }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid #DEDAD6;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input:focus, select:focus {
+    outline: 2px solid rgba(165,29,54,0.16);
+    border-color: var(--red);
+  }
+  .donor {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
     padding: 18px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
   }
-}
- 
-/* Dashboard action buttons */
-button {
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(0.97);
-}
-
-button[onclick*="accept"],
-button[onclick*="decline"] {
-  border-radius: 8px;
-  padding: 9px 16px;
-  margin-right: 6px;
-}
-  
+  .blood {
+    background: #fff0f2;
+    color: var(--red);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #eef2f6;
+    color: #334155;
+    margin-top: 6px;
+  }
+  .badge.pending { background: #fff4e5; color: #9a5b00; }
+  .badge.accepted { background: #e6f4ea; color: #1e7e34; }
+  .badge.declined { background: #fdecea; color: #b71c1c; }
+  .notice {
+    background: #fff8e9;
+    border-left: 4px solid #d49b27;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #6b4e16;
+    margin-top: 16px;
+  }
+  .banner {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .banner.success { display: block; background: #e6f4ea; color: #1e7e34; }
+  .banner.error { display: block; background: #fdecea; color: #b71c1c; }
+  footer {
+    text-align: center;
+    padding: 34px 20px;
+    background: #24272B;
+    color: #fff;
+    margin-top: 40px;
+  }
+  footer p { color: #d1d5db; margin: 4px 0; font-size: 14px; }
+  @media (max-width: 700px) {
+    header { justify-content: center; padding: 12px; }
+    nav { justify-content: center; }
+    nav button { padding: 7px 10px; font-size: 13px; }
+    .hero-image { min-height: 520px; padding: 60px 22px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">❤ LifeLine</div>
-<nav>
-<button onclick="showPage('home')">Home</button>
-<button onclick="showPage('donors')">Find Donors</button>
-<button onclick="showPage('register')">Register</button>
-<button onclick="showPage('request')">Blood Request</button>
-<button onclick="showPage('admin')">Dashboard</button>
-</nav>
+  <div class="logo">❤ LifeLine</div>
+  <nav>
+    <button data-page="home" class="active-nav" onclick="showPage('home')">Home</button>
+    <button data-page="donors" onclick="showPage('donors')">Find Donors</button>
+    <button data-page="register" onclick="showPage('register')">Register</button>
+    <button data-page="request" onclick="showPage('request')">Blood Request</button>
+    <button data-page="admin" onclick="showPage('admin')">Dashboard</button>
+  </nav>
 </header>
 
 <section id="home" class="page active">
-
-<div class="hero hero-image">
-  <div class="hero-content">
-    <p class="hero-label">LIFELINE · EVERY DONATION MATTERS</p>
-    <h1>Give blood,<br>give someone<br>another tomorrow.</h1>
-    <p class="hero-description">
-      A unified platform connecting blood donors, hospitals and communities
-      for timely, life-saving support.
-    </p>
-    <div class="hero-actions">
-      <button class="btn hero-light" onclick="showPage('donors')">Find Blood Now</button>
-      <button class="btn hero-red" onclick="showPage('register')">Become a Donor →</button>
-    </div>
-  </div>
-  <div class="hero-bottom">
-    <span>♡ Verified Donors</span>
-    <span>✧ Faster Requests</span>
-    <span>♧ Hospital Network</span>
-    <span>♡ Community Driven</span>
-  </div>
-</div>
-
-<main>
-  <div class="stats">
-    <div class="card stat">
-      <h2 id="totalDonors">0</h2>
-      Registered Donors
-    </div>
-
-    <div class="card stat">
-      <h2 id="totalRequests">0</h2>
-      Blood Requests
-    </div>
-
-    <div class="card stat">
-      <h2>3</h2>
-      Partner NGOs
-    </div>
-
-    <div class="card stat">
-      <h2>24/7</h2>
-      Coordination
-    </div>
-  </div>
-
-  <div class="card" style="padding:35px;">
-    <p style="color:#a51d36;font-weight:bold;letter-spacing:2px;font-size:12px;">HOW IT WORKS</p>
-    <h2 style="font-size:30px;">Every connection matters.</h2>
-
-    <div class="form-grid">
-      <div>
-        <h3>01 · Hospitals</h3>
-        <p>Submit blood requirements through a coordinated request system.</p>
-      </div>
-
-      <div>
-        <h3>02 · Donors</h3>
-        <p>Find potential donors based on blood group and location.</p>
-      </div>
-
-      <div>
-        <h3>03 · NGOs</h3>
-        <p>Help coordinate communication with potential donors.</p>
-      </div>
-
-      <div>
-        <h3>04 · Coordination</h3>
-        <p>Donors respond and hospitals verify suitability.</p>
+  <div class="hero-image">
+    <div class="hero-content">
+      <p class="hero-label">LIFELINE · EVERY DONATION MATTERS</p>
+      <h1>Give blood,<br>give someone<br>another tomorrow.</h1>
+      <p class="hero-description">
+        A unified platform connecting blood donors, hospitals, and communities
+        for timely, life-saving support.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-light" onclick="showPage('donors')">Find Blood Now</button>
+        <button class="btn btn-round" onclick="showPage('register')">Become a Donor →</button>
       </div>
     </div>
+    <div class="hero-bottom">
+      <span>♡ Verified Coordination</span>
+      <span>✧ Faster Requests</span>
+      <span>♧ Hospital Network</span>
+      <span>♡ Multilingual WhatsApp Bot</span>
+    </div>
   </div>
-
-  <div class="notice">
-    Demonstration prototype only. For actual transfusions, contact a licensed blood bank.
-  </div>
-</main>
 </section>
 
 <main>
-<section id="register" class="page">
-<div class="card donor-search-card">
-  <div class="donor-heading">
-    <p class="section-label">JOIN THE LIFELINE NETWORK</p>
-    <h2>Become a blood donor</h2>
-    <p>Your one registration could help save someone's life.</p>
-  </div>
+  <div id="globalBanner" class="banner"></div>
 
-  <form id="donorForm">
-    <div class="form-grid">
-      <div>
-        <label>Full Name</label>
-        <input id="dname" required placeholder="Enter your full name">
-      </div>
-
-      <div>
-        <label>Age</label>
-        <input id="age" type="number" min="18" max="65" required placeholder="Enter your age">
-      </div>
-
-      <div>
-        <label>Blood Group</label>
-        <select id="blood" required>
-          <option value="">Select blood group</option>
-          <option>A+</option><option>A-</option>
-          <option>B+</option><option>B-</option>
-          <option>AB+</option><option>AB-</option>
-          <option>O+</option><option>O-</option>
-        </select>
-      </div>
-
-      <div>
-        <label>City</label>
-        <input id="city" required placeholder="e.g. Chandrapur">
-      </div>
-
-      <div>
-        <label>Phone Number</label>
-        <input id="phone" type="tel" required placeholder="Enter phone number">
-      </div>
-<div>
-  <label>Next Eligible Donation Date</label>
-  <input id="nextEligibleDate" type="date">
-</div>
-
-    <button class="btn" type="submit">Register as a Donor →</button>
-  </form>
-</div>
-</section>
-
-<section id="request" class="page">
-  <div class="card donor-search-card">
-    <div class="donor-heading">
-      <p class="section-label">HOSPITAL PARTNERS</p>
-      <h2>Request blood support</h2>
-      <p>Submit a blood requirement to coordinate with our donor network.</p>
+  <!-- HOME STATS & HOW IT WORKS -->
+  <div id="homeExtras">
+    <div class="stats">
+      <div class="card stat"><h2 id="totalDonors">0</h2>Registered Donors</div>
+      <div class="card stat"><h2 id="totalRequests">0</h2>Blood Requests</div>
+      <div class="card stat"><h2>3</h2>Partner NGOs</div>
+      <div class="card stat"><h2>24/7</h2>WhatsApp Coordination</div>
     </div>
 
-    <form id="requestForm">
+    <div class="card">
+      <p class="section-label">HOW IT WORKS</p>
+      <h2>Every connection matters.</h2>
       <div class="form-grid">
         <div>
-          <label>Hospital Name</label>
-          <input id="hospital" required placeholder="Enter hospital name">
+          <h3>01 · Hospitals</h3>
+          <p>Submit blood requirements specifying group, component, units, and urgency.</p>
         </div>
-
         <div>
-          <label>Required Blood Group</label>
-          <select id="rgroup" required>
-            <option value="">Select blood group</option>
+          <h3>02 · Matching</h3>
+          <p>Eligible donors in the same city receive instant WhatsApp alerts.</p>
+        </div>
+        <div>
+          <h3>03 · Verified Response</h3>
+          <p>Donors accept or decline directly inside WhatsApp to prevent fake updates.</p>
+        </div>
+        <div>
+          <h3>04 · Blood Bank Verification</h3>
+          <p>Licensed blood banks always perform final hemoglobin checks and cross-matching.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Medical Coordination Notice:</strong> LifeLine is a digital coordination aid only. Final donor eligibility, screening, and cross-matching are always performed by a licensed blood bank.
+    </div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <section id="register" class="page">
+    <div class="card">
+      <p class="section-label">JOIN THE LIFELINE NETWORK</p>
+      <h2>Become a blood donor</h2>
+      <p>Your phone number stays private and is never displayed publicly on this website.</p>
+
+      <form id="donorForm">
+        <div class="form-grid">
+          <div>
+            <label for="dname">Full Name</label>
+            <input id="dname" required placeholder="Enter your full name">
+          </div>
+          <div>
+            <label for="age">Age (18–65)</label>
+            <input id="age" type="number" min="18" max="65" required placeholder="Enter your age">
+          </div>
+          <div>
+            <label for="blood">Blood Group</label>
+            <select id="blood" required>
+              <option value="">Select blood group</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input id="city" required placeholder="e.g. Chandrapur">
+          </div>
+          <div>
+            <label for="phone">WhatsApp Phone Number</label>
+            <input id="phone" type="tel" required placeholder="10-digit mobile number">
+          </div>
+          <div>
+            <label for="nextEligibleDate">Next Eligible Donation Date (optional)</label>
+            <input id="nextEligibleDate" type="date">
+          </div>
+        </div>
+        <button class="btn" type="submit">Register as a Donor →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- BLOOD REQUEST PAGE -->
+  <section id="request" class="page">
+    <div class="card">
+      <p class="section-label">HOSPITAL PARTNERS</p>
+      <h2>Request blood support</h2>
+      <p>Submit a requirement so eligible donors can be alerted via WhatsApp.</p>
+
+      <form id="requestForm">
+        <div class="form-grid">
+          <div>
+            <label for="hospital">Hospital Name</label>
+            <input id="hospital" required placeholder="Enter hospital name">
+          </div>
+          <div>
+            <label for="rgroup">Required Blood Group</label>
+            <select id="rgroup" required>
+              <option value="">Select blood group</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div>
+            <label for="component">Component Required</label>
+            <select id="component">
+              <option>Whole Blood</option>
+              <option>Packed RBCs</option>
+              <option>Platelets</option>
+              <option>Plasma / FFP</option>
+            </select>
+          </div>
+          <div>
+            <label for="units">Units Required</label>
+            <input id="units" type="number" min="1" max="20" required placeholder="Number of units">
+          </div>
+          <div>
+            <label for="rcity">City</label>
+            <input id="rcity" required placeholder="Hospital city">
+          </div>
+          <div>
+            <label for="urgency">Urgency</label>
+            <select id="urgency">
+              <option>Normal</option>
+              <option>Urgent</option>
+              <option>Emergency</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" type="submit">Submit Blood Request →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FIND DONORS PAGE -->
+  <section id="donors" class="page">
+    <div class="card">
+      <p class="section-label">LIFELINE DONOR NETWORK</p>
+      <h2>Find an eligible blood donor</h2>
+      <p>Phone numbers are protected. To alert matched donors, submit a Blood Request or message our WhatsApp bot on <strong>9529740548</strong>.</p>
+
+      <div class="form-grid">
+        <div>
+          <label for="filter">Blood Group</label>
+          <select id="filter" onchange="renderDonors()">
+            <option value="">All Blood Groups</option>
             <option>A+</option><option>A-</option>
             <option>B+</option><option>B-</option>
             <option>AB+</option><option>AB-</option>
             <option>O+</option><option>O-</option>
           </select>
         </div>
-
         <div>
-          <label>Units Required</label>
-          <input id="units" type="number" min="1" required placeholder="Number of units">
-        </div>
-
-        <div>
-          <label>City</label>
-          <input id="rcity" required placeholder="Hospital city">
-        </div>
-
-        <div>
-          <label>Urgency</label>
-          <select id="urgency">
-            <option>Normal</option>
-            <option>Urgent</option>
-            <option>Emergency</option>
-          </select>
+          <label for="searchCity">Search by City</label>
+          <input id="searchCity" placeholder="Enter city" oninput="renderDonors()">
         </div>
       </div>
 
-      <button class="btn" type="submit">Submit Blood Request →</button>
-    </form>
-  </div>
-</section>
-
-<section id="donors" class="page">
-<div class="card donor-search-card">
-  <div class="donor-heading">
-    <p class="section-label">LIFELINE DONOR NETWORK</p>
-    <h2>Find a blood donor</h2>
-    <p>Search our registered donor network by blood group and city.</p>
-  </div>
-
-  <div class="donor-filters">
-    <div>
-      <label>Blood group</label>
-      <select id="filter" onchange="renderDonors()">
-        <option value="">All Blood Groups</option>
-        <option>A+</option><option>A-</option>
-        <option>B+</option><option>B-</option>
-        <option>AB+</option><option>AB-</option>
-        <option>O+</option><option>O-</option>
-      </select>
+      <div id="donorList"></div>
     </div>
+  </section>
 
-    <div>
-      <label>Search by city</label>
-      <input id="searchCity" placeholder="Enter city" oninput="renderDonors()">
-    </div>
-  </div>
-
-  <div id="donorList"></div>
-</div>
-</section>
-
-<section id="admin" class="page">
-  <div class="card donor-search-card">
-    <div class="donor-heading">
-      <p class="section-label">LIFELINE CONTROL CENTRE</p>
+  <!-- DASHBOARD PAGE (READ-ONLY FOR SECURITY) -->
+  <section id="admin" class="page">
+    <div class="card">
+      <p class="section-label">LIFELINE LIVE MONITOR</p>
       <h2>Central Coordination Dashboard</h2>
-      <p>Monitor donor registrations and hospital blood requests.</p>
-    </div>
+      <p>Live read-only view. To protect emergencies from tampering, donor Accept/Decline actions are handled exclusively through our verified WhatsApp bot (<strong>9529740548</strong>).</p>
 
-    <div class="stats">
-      <div class="stat">
-        <h2 id="adminDonors">3</h2>
-        Registered Donors
+      <div class="stats">
+        <div class="stat"><h2 id="adminDonors">0</h2>Registered Donors</div>
+        <div class="stat"><h2 id="adminRequests">0</h2>Blood Requests</div>
       </div>
-      <div class="stat">
-        <h2 id="adminRequests">1</h2>
-        Blood Requests
-      </div>
+
+      <h3>Recent Blood Requests</h3>
+      <div id="requestList"></div>
+
+      <h3 style="margin-top:24px;">Available Donors</h3>
+      <div id="adminDonorList"></div>
     </div>
-
-    <h3>Blood Requests</h3>
-    <div id="requestList"></div>
-
-    <h3>Registered Donors</h3>
-    <div id="adminDonorList"></div>
-  </div>
-</section>
+  </section>
 </main>
+
 <footer>
-<strong>LifeLink</strong>
-<p>Blood Donor Coordination and Management System</p>
-<p>Connecting people. Coordinating donations. Saving lives.</p>
+  <strong>LifeLine</strong>
+  <p>Blood Donor Coordination and Management System</p>
+  <p>WhatsApp Bot: +91 9529740548 · Coordination aid only — licensed blood banks verify all donations.</p>
 </footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-  
 const SUPABASE_URL = 'https://iedactumukdsuxevwacs.supabase.co';
-
 const SUPABASE_KEY = 'sb_publishable_RFqW0wUhdTqw5vQP9SR0fw_fqS0v66-';
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let donors = [];
 let requests = [];
 
+function showBanner(msg, type = 'success') {
+  const b = document.getElementById('globalBanner');
+  b.textContent = msg;
+  b.className = 'banner ' + type;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => { b.className = 'banner'; }, 6000);
+}
+
 function showPage(id) {
-  document.querySelectorAll('.page').forEach(p =>
-    p.classList.remove('active')
-  );
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  document.getElementById('homeExtras').style.display = id === 'home' ? 'block' : 'none';
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.toggle('active-nav', btn.dataset.page === id);
+  });
   renderAll();
   window.scrollTo(0, 0);
 }
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[c]);
 }
 
 async function loadData() {
   const [donorResult, requestResult] = await Promise.all([
     db.from('donors')
-      .select('id,full_name,age,blood_group,city,available,created_at,last_donation_date,next_eligible_date'),
+      .select('id,full_name,blood_group,city,available,next_eligible_date'),
     db.from('blood_requests')
-      .select('*')
+      .select('id,hospital_name,blood_group,units,city,urgency,status,created_at')
       .order('created_at', { ascending: false })
   ]);
 
   if (donorResult.error || requestResult.error) {
     console.error(donorResult.error, requestResult.error);
-    alert(JSON.stringify({
-  donors: donorResult.error,
-  requests: requestResult.error
-}, null, 2));
+    showBanner('Could not load latest records. Please refresh.', 'error');
     return;
   }
 
@@ -869,28 +529,27 @@ async function loadData() {
 
 function renderDonors() {
   const group = document.getElementById('filter').value;
-  const city = document.getElementById('searchCity').value.toLowerCase();
-
+  const city = document.getElementById('searchCity').value.trim().toLowerCase();
   const today = new Date().toISOString().split('T')[0];
 
-const list = donors.filter(d =>
+  const list = donors.filter(d =>
     d.available === true &&
     (!d.next_eligible_date || d.next_eligible_date <= today) &&
     (!group || d.blood_group === group) &&
     (d.city || '').toLowerCase().includes(city)
-);
+  );
 
-  document.getElementById('donorList').innerHTML =
-    list.length ? list.map(d => `
+  document.getElementById('donorList').innerHTML = list.length
+    ? list.map(d => `
       <div class="donor">
         <div>
           <strong>${escapeHTML(d.full_name)}</strong><br>
-          ${escapeHTML(d.city)} ·
-          ${d.available ? 'Available' : 'Unavailable'}
+          <span>${escapeHTML(d.city)} · Eligible &amp; Available</span>
         </div>
         <span class="blood">${escapeHTML(d.blood_group)}</span>
       </div>
-    `).join('') : '<p>No matching donors found.</p>';
+    `).join('')
+    : '<p>No matching eligible donors found.</p>';
 }
 
 function renderAll() {
@@ -899,44 +558,39 @@ function renderAll() {
   document.getElementById('totalRequests').textContent = requests.length;
   document.getElementById('adminRequests').textContent = requests.length;
 
-  document.getElementById('adminDonorList').innerHTML =
-    donors.map(d => `
-      <p>${escapeHTML(d.full_name)} |
-      ${escapeHTML(d.blood_group)} |
-      ${escapeHTML(d.city)} |
-      ${d.available ? 'Available' : 'Unavailable'}</p>
-    `).join('');
-
-  document.getElementById('requestList').innerHTML =
-  requests.map(r => `
-    <div class="donor">
-      <div>
-        <strong>${escapeHTML(r.hospital_name)}</strong><br>
-        ${escapeHTML(r.city)} · ${r.units} units ·
-        ${escapeHTML(r.urgency)}<br>
-        Status: ${escapeHTML(r.status)}
+  document.getElementById('adminDonorList').innerHTML = donors.length
+    ? donors.map(d => `
+      <div class="donor">
+        <div>
+          <strong>${escapeHTML(d.full_name)}</strong><br>
+          <span>${escapeHTML(d.city)} · ${d.available ? 'Available' : 'Unavailable'}</span>
+        </div>
+        <span class="blood">${escapeHTML(d.blood_group)}</span>
       </div>
+    `).join('')
+    : '<p>No donors registered yet.</p>';
 
-      <span class="blood">${escapeHTML(r.blood_group)}</span>
+  document.getElementById('requestList').innerHTML = requests.length
+    ? requests.map(r => {
+      const s = String(r.status || 'Pending').toLowerCase();
+      return `
+        <div class="donor">
+          <div>
+            <strong>${escapeHTML(r.hospital_name)}</strong><br>
+            <span>${escapeHTML(r.city)} · ${escapeHTML(r.units)} unit(s) · ${escapeHTML(r.urgency)}</span><br>
+            <span class="badge ${s}">${escapeHTML(r.status || 'Pending')}</span>
+          </div>
+          <span class="blood">${escapeHTML(r.blood_group)}</span>
+        </div>
+      `;
+    }).join('')
+    : '<p>No active blood requests.</p>';
 
-      <div style="margin-top:12px">
-        <button onclick="respondToRequest('${r.id}', 'Accepted')">
-          Accept
-        </button>
-        <button onclick="respondToRequest('${r.id}', 'Declined')">
-          Decline
-        </button>
-      </div>
-    </div>
-  `).join('');
   renderDonors();
 }
 
-// REGISTER DONOR
-document.getElementById('donorForm')
-.addEventListener('submit', async function(e) {
+document.getElementById('donorForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-
   const donor = {
     full_name: document.getElementById('dname').value.trim(),
     age: Number(document.getElementById('age').value),
@@ -944,30 +598,27 @@ document.getElementById('donorForm')
     city: document.getElementById('city').value.trim(),
     phone: document.getElementById('phone').value.trim(),
     available: true,
-    next_eligible_date:
-      document.getElementById('nextEligibleDate').value || null
+    next_eligible_date: document.getElementById('nextEligibleDate').value || null
   };
 
   const { error } = await db.from('donors').insert(donor);
-
   if (error) {
-    alert('Donor registration failed: ' + error.message);
+    showBanner('Registration failed: ' + error.message, 'error');
     return;
   }
 
   this.reset();
   await loadData();
-  alert('Donor registered successfully!');
   showPage('donors');
+  showBanner('Donor registered successfully! Your phone number is kept private.');
 });
 
-// SUBMIT BLOOD REQUEST
-document.getElementById('requestForm')
-.addEventListener('submit', async function(e) {
+document.getElementById('requestForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-
+  const component = document.getElementById('component').value;
+  const hospital = document.getElementById('hospital').value.trim();
   const request = {
-    hospital_name: document.getElementById('hospital').value.trim(),
+    hospital_name: `${hospital} (${component})`,
     blood_group: document.getElementById('rgroup').value,
     units: Number(document.getElementById('units').value),
     city: document.getElementById('rcity').value.trim(),
@@ -976,50 +627,18 @@ document.getElementById('requestForm')
   };
 
   const { error } = await db.from('blood_requests').insert(request);
-
   if (error) {
-    alert('Request submission failed: ' + error.message);
+    showBanner('Request failed: ' + error.message, 'error');
     return;
   }
 
   this.reset();
   await loadData();
-  alert('Blood request submitted successfully!');
   showPage('admin');
+  showBanner('Blood request submitted! Eligible donors can respond via WhatsApp.');
 });
-// SAVE DONOR RESPONSE
-async function respondToRequest(requestId, response) {
-  const donorId = prompt('Enter your registered donor ID:');
 
-  if (!donorId) return;
-
-  const { error: responseError } = await db.from('donor_responses').insert({
-    donor_id: donorId.trim(),
-    request_id: requestId,
-    response: response
-  });
-
-  if (responseError) {
-    alert('Response failed: ' + responseError.message);
-    return;
-  }
-
-  const { error: statusError } = await db
-    .from('blood_requests')
-    .update({ status: response })
-    .eq('id', requestId);
-
-  if (statusError) {
-    alert('Response saved, but status update failed: ' + statusError.message);
-    return;
-  }
-
-  await loadData();
-  alert('Response recorded and request status updated: ' + response);
-}
-// INITIAL LOAD
 loadData();
-  
 </script>
 </body>
 </html>
