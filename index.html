@@ -7,402 +7,401 @@
 <style>
   * { box-sizing: border-box; }
   :root {
-    --red: #A51D36;
-    --red-dark: #79172D;
-    --ink: #24272B;
-    --muted: #62676D;
-    --bg: #F8F7F5;
-    --border: #E9E7E4;
-    --shadow: 0 10px 30px rgba(20,20,20,0.06);
+    --brand: #8F1D32;
+    --brand-dark: #6D1425;
+    --brand-soft: #F9EEF0;
+    --ink: #1B1E23;
+    --muted: #5C636D;
+    --surface: #FFFFFF;
+    --canvas: #F5F3F0;
+    --line: #E5E1DC;
+    --radius: 14px;
   }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-    background: var(--bg);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--canvas);
     color: var(--ink);
-    line-height: 1.6;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
+
+  /* Header */
   header {
     position: sticky;
-    top: 10px;
-    width: 94%;
-    max-width: 1200px;
-    margin: 10px auto 20px;
+    top: 0;
     z-index: 100;
-    padding: 14px 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    background: rgba(255,255,255,0.95);
+    background: rgba(255,255,255,0.92);
     backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
   }
   .logo {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 800;
-    color: var(--red);
-    letter-spacing: -0.5px;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
   nav button {
     border: 0;
     background: transparent;
-    padding: 9px 14px;
-    border-radius: 24px;
-    font-size: 14px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 13.5px;
     font-weight: 600;
+    color: var(--muted);
     cursor: pointer;
-    color: var(--ink);
-    transition: 0.2s ease;
+    transition: 0.15s ease;
   }
-  nav button:hover, nav button.active-nav {
-    background: #fff0f2;
-    color: var(--red);
-  }
+  nav button:hover { color: var(--ink); background: var(--canvas); }
+  nav button.active-nav { color: var(--brand); background: var(--brand-soft); }
+
+  /* Hero */
   .hero-image {
     position: relative;
-    min-height: 620px;
-    padding: 100px 6% 80px;
+    min-height: 500px;
+    padding: 72px 24px;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    align-items: center;
     background:
-      linear-gradient(90deg, rgba(20,25,29,0.78), rgba(20,25,29,0.22)),
+      linear-gradient(95deg, rgba(17,20,24,0.84) 0%, rgba(17,20,24,0.48) 55%, rgba(17,20,24,0.2) 100%),
       url('Lifeline-new-hero.webp') center/cover no-repeat;
     color: #fff;
   }
-  .hero-content { max-width: 650px; }
+  .hero-inner { width: 100%; max-width: 1120px; margin: 0 auto; }
+  .hero-content { max-width: 580px; }
   .hero-label {
-    font-size: 12px;
-    letter-spacing: 3px;
+    display: inline-block;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     font-weight: 700;
-    color: #ffdce2;
+    color: #F6CFD6;
+    margin-bottom: 14px;
   }
   .hero-image h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(38px, 6vw, 66px);
-    line-height: 1.05;
-    margin: 18px 0;
-    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(36px, 5.2vw, 56px);
+    line-height: 1.08;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
   }
   .hero-description {
-    font-size: 18px;
-    max-width: 560px;
-    color: #f3f3f3;
-    margin-bottom: 28px;
+    font-size: 16.5px;
+    color: rgba(255,255,255,0.88);
+    margin: 0 0 26px;
+    max-width: 500px;
   }
-  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block;
-    background: var(--red);
-    color: #fff;
-    border: 0;
-    border-radius: 10px;
-    padding: 13px 22px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s ease;
-    text-decoration: none;
-  }
-  .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
-  .btn-secondary { background: #4b5563; }
-  .btn-secondary:hover { background: #374151; }
-  .btn-sm { padding: 7px 14px; font-size: 13px; border-radius: 8px; }
-  .btn-light { background: #fff; color: var(--red-dark); border-radius: 40px; }
-  .btn-light:hover { background: #fff0f2; }
-  .btn-round { border-radius: 40px; }
-  .hero-bottom {
-    margin-top: 48px;
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-meta {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.18);
     display: flex;
-    gap: 24px;
+    gap: 22px;
     flex-wrap: wrap;
-    font-size: 14px;
-    color: #f5f5f5;
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
   }
-  main {
-    max-width: 1160px;
-    margin: 32px auto;
-    padding: 0 20px;
-  }
+
+  /* Layout */
+  main { max-width: 1120px; margin: 28px auto 56px; padding: 0 20px; }
   section.page { display: none; }
   section.page.active { display: block; }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 16px;
-    margin-bottom: 22px;
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 18px;
   }
-  .card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 26px;
-    box-shadow: var(--shadow);
-    margin-bottom: 20px;
+  .panel-muted {
+    background: #FAF9F7;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 18px;
   }
-  .stat { text-align: center; }
-  .stat h2 { color: var(--red); font-size: 32px; margin: 0 0 4px; }
-  .section-label {
-    color: var(--red);
+  .eyebrow {
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 12px;
-    margin-bottom: 6px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin: 0 0 6px;
   }
-  h2 { margin-top: 0; font-size: 1.75rem; }
-  p { color: var(--muted); }
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .compat-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 14px 0 18px;
-  }
-  .compat-chip {
-    border: 1px solid var(--border);
-    background: #faf9f7;
-    color: var(--ink);
-    padding: 9px 18px;
-    border-radius: 24px;
+  h2 {
+    margin: 0 0 6px;
+    font-size: 1.45rem;
     font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    transition: 0.2s ease;
+    letter-spacing: -0.015em;
   }
-  .compat-chip:hover, .compat-chip.active-chip {
-    background: var(--red);
+  h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; }
+  .lead { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--brand);
     color: #fff;
-    border-color: var(--red);
-  }
-  .compat-result {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    background: #faf9f7;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-  }
-  .reward-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin-top: 14px;
-  }
-  .reward-item {
-    background: #faf9f7;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-  }
-  .reward-item h3 { margin: 6px 0 4px; font-size: 1.05rem; }
-  .reward-item p { margin: 0; font-size: 14px; }
-  .partner-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .partner-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    margin-top: 8px;
-  }
-  .partner-pill {
-    padding: 6px 14px;
-    border-radius: 20px;
-    background: #fff0f2;
-    color: var(--red-dark);
-    font-weight: 700;
-    font-size: 13px;
-  }
-  details.faq-item {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
-    background: #faf9f7;
-  }
-  details.faq-item summary {
+    border: 1px solid var(--brand);
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    color: var(--ink);
+    text-decoration: none;
+    transition: 0.15s ease;
   }
-  details.faq-item p {
-    margin: 10px 0 0;
-    font-size: 14px;
-  }
-  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .btn-light { background: #fff; color: var(--ink); border-color: #fff; }
+  .btn-light:hover { background: #F5F3F0; border-color: #F5F3F0; }
+  .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.38); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .btn-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn-secondary:hover { background: var(--canvas); }
+  .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 7px; }
+
+  /* Forms */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .span-2 { grid-column: 1 / -1; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--ink); }
   input, select {
     width: 100%;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-    border: 1px solid #DEDAD6;
-    border-radius: 10px;
-    font-size: 15px;
+    padding: 10.5px 13px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: 14.5px;
     background: #fff;
     color: var(--ink);
   }
   input:focus, select:focus {
-    outline: 2px solid rgba(165,29,54,0.16);
-    border-color: var(--red);
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(143,29,50,0.1);
   }
-  .otp-box {
-    display: none;
-    margin-top: 18px;
-    padding: 18px;
-    border: 1px solid #E9E7E4;
-    border-radius: 14px;
-    background: #faf9f7;
-  }
-  .otp-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .scanner-box {
-    margin-bottom: 18px;
-    padding: 16px;
-    border: 1px dashed #d6d1cb;
-    border-radius: 14px;
-    background: #faf9f7;
-  }
-  .scanner-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-  #qrReader {
-    width: 100%;
-    max-width: 380px;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .donor {
+
+  /* Home Modules */
+  .compat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .compat-chip {
+    border: 1px solid var(--line);
     background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    margin: 12px 0;
+    color: var(--ink);
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .compat-chip.active-chip { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .compat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .step-num { font-size: 12px; font-weight: 700; color: var(--brand); margin-bottom: 4px; }
+  .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; margin-bottom: 18px; }
+  .reward-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .reward-cell {
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 13px;
+  }
+  .reward-cell strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
+  .reward-cell span { color: var(--muted); }
+
+  details.faq-item {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  details.faq-item:last-child { border-bottom: 1px solid var(--line); }
+  details.faq-item summary { font-weight: 600; font-size: 14px; cursor: pointer; list-style: none; }
+  details.faq-item p { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  .partner-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .partner-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--canvas);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  /* Metrics & Lists */
+  .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .metric {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    background: #FAF9F7;
+  }
+  .metric strong { display: block; font-size: 26px; color: var(--brand); line-height: 1.1; }
+  .metric span { font-size: 13px; color: var(--muted); }
+
+  .row-card {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .action-row {
-    margin-top: 10px;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #fff;
+    margin-bottom: 10px;
   }
   .blood {
-    background: #fff0f2;
-    color: var(--red);
-    padding: 6px 14px;
-    border-radius: 20px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    padding: 5px 11px;
+    border-radius: 7px;
     font-weight: 700;
+    font-size: 13px;
     white-space: nowrap;
   }
   .badge {
     display: inline-block;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
     font-weight: 600;
-    background: #eef2f6;
-    color: #334155;
+    background: #EEF1F4;
+    color: #374151;
     margin-top: 6px;
-    margin-right: 4px;
+    margin-right: 6px;
   }
-  .badge.pending, .badge.awaiting_verification { background: #fff4e5; color: #9a5b00; }
-  .badge.accepted, .badge.verified, .badge.fulfilled { background: #e6f4ea; color: #1e7e34; }
-  .badge.declined, .badge.closed, .badge.cancelled { background: #fdecea; color: #b71c1c; }
+  .badge.pending, .badge.awaiting_verification { background: #FEF3C7; color: #92400E; }
+  .badge.verified, .badge.accepted, .badge.fulfilled { background: #DCFCE7; color: #166534; }
+  .badge.cancelled, .badge.declined, .badge.closed { background: #FEE2E2; color: #991B1B; }
+  .action-row { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .otp-box {
+    display: none;
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #FAF9F7;
+  }
+  .otp-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .scanner-box {
+    margin-bottom: 18px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #FAF9F7;
+  }
+  .scanner-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  #qrReader { width: 100%; max-width: 360px; border-radius: 9px; overflow: hidden; }
+
   .notice {
-    background: #fff8e9;
-    border-left: 4px solid #d49b27;
-    padding: 14px 18px;
-    border-radius: 10px;
     font-size: 13px;
-    color: #6b4e16;
-    margin-top: 16px;
+    color: var(--muted);
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #FAF9F7;
+    border: 1px solid var(--line);
   }
   .banner {
     display: none;
     padding: 12px 16px;
     border-radius: 10px;
     margin-bottom: 16px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
   }
-  .banner.success { display: block; background: #e6f4ea; color: #1e7e34; }
-  .banner.error { display: block; background: #fdecea; color: #b71c1c; }
+  .banner.success { display: block; background: #DCFCE7; color: #166534; }
+  .banner.error { display: block; background: #FEE2E2; color: #991B1B; }
+
   footer {
+    border-top: 1px solid var(--line);
+    background: #fff;
+    padding: 28px 20px;
     text-align: center;
-    padding: 34px 20px;
-    background: #24272B;
-    color: #fff;
-    margin-top: 40px;
+    font-size: 13px;
+    color: var(--muted);
   }
-  footer p { color: #d1d5db; margin: 4px 0; font-size: 14px; }
-  @media (max-width: 700px) {
-    header { justify-content: center; padding: 12px; }
-    nav { justify-content: center; }
-    nav button { padding: 7px 10px; font-size: 13px; }
-    .hero-image { min-height: 520px; padding: 60px 22px; }
-    .form-grid, .compat-result { grid-template-columns: 1fr; }
-    .card { padding: 18px; }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .steps-grid, .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .form-grid, .compat-grid, .reward-list { grid-template-columns: 1fr; }
+    .panel, .panel-muted { padding: 20px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">❤ LifeLine</div>
-  <nav>
-    <button data-page="home" class="active-nav" onclick="showPage('home')">Home</button>
-    <button data-page="donors" onclick="showPage('donors')">Find Donors</button>
-    <button data-page="register" onclick="showPage('register')">Register</button>
-    <button data-page="request" onclick="showPage('request')">Blood Request</button>
-    <button data-page="verify" onclick="showPage('verify')">Verify QR</button>
-    <button data-page="admin" onclick="showPage('admin')">Dashboard</button>
-  </nav>
+  <div class="nav-wrap">
+    <div class="logo">LifeLine</div>
+    <nav>
+      <button data-page="home" class="active-nav" onclick="showPage('home')">Home</button>
+      <button data-page="donors" onclick="showPage('donors')">Find Donors</button>
+      <button data-page="register" onclick="showPage('register')">Register</button>
+      <button data-page="request" onclick="showPage('request')">Blood Request</button>
+      <button data-page="verify" onclick="showPage('verify')">Verify QR</button>
+      <button data-page="admin" onclick="showPage('admin')">Dashboard</button>
+    </nav>
+  </div>
 </header>
 
 <section id="home" class="page active">
   <div class="hero-image">
-    <div class="hero-content">
-      <p class="hero-label">LIFELINE · EVERY DONATION MATTERS</p>
-      <h1>Give blood,<br>give someone<br>another tomorrow.</h1>
-      <p class="hero-description">
-        A unified platform connecting blood donors, hospitals, and communities
-        for timely, life-saving support.
-      </p>
-      <div class="hero-actions">
-        <button class="btn btn-light" onclick="showPage('donors')">Find Blood Now</button>
-        <button class="btn btn-round" onclick="showPage('register')">Become a Donor →</button>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-label">Blood Coordination Network</div>
+        <h1>Give blood, give someone another tomorrow.</h1>
+        <p class="hero-description">
+          Verified hospital requests, prescription checks, WhatsApp OTP confirmation, and QR cooldown tracking in one coordination flow.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-light" onclick="showPage('donors')">Check Availability</button>
+          <button class="btn btn-ghost" onclick="showPage('register')">Become a Donor</button>
+        </div>
+        <div class="hero-meta">
+          <span>OTP + Prescription Verified</span>
+          <span>QR Cooldown Tracking</span>
+          <span>WhatsApp Bot: +91 9529740548</span>
+        </div>
       </div>
-    </div>
-    <div class="hero-bottom">
-      <span>♡ Verified Coordination</span>
-      <span>✧ QR Check-In</span>
-      <span>♧ Hospital Network</span>
-      <span>♡ Multilingual WhatsApp Bot</span>
     </div>
   </div>
 </section>
@@ -410,144 +409,109 @@
 <main>
   <div id="globalBanner" class="banner"></div>
 
-  <!-- HOME CONTENT (NO STATS BAR) -->
   <div id="homeExtras">
-    <!-- 1. Blood Type Compatibility Strip -->
-    <div class="card">
-      <p class="section-label">QUICK REFERENCE</p>
-      <h2>Blood Type Compatibility</h2>
-      <p>Tap a blood group to see who it can donate to and receive red blood cells from.</p>
+    <div class="panel">
+      <p class="eyebrow">Compatibility</p>
+      <h2>Blood Type Reference</h2>
+      <p class="lead">Select a blood group to view red-cell donation and receiving compatibility.</p>
       <div class="compat-chips" id="compatChips"></div>
-      <div class="compat-result">
-        <div>
-          <span class="section-label">CAN DONATE TO</span>
-          <div id="canDonateTo" style="font-weight:700;font-size:16px;margin-top:4px;"></div>
+      <div class="compat-grid">
+        <div><strong>Can donate to:</strong> <span id="canDonateTo"></span></div>
+        <div><strong>Can receive from:</strong> <span id="canReceiveFrom"></span></div>
+      </div>
+    </div>
+
+    <div class="panel-muted">
+      <p class="eyebrow">Workflow</p>
+      <h2>How Coordination Works</h2>
+      <div class="steps-grid" style="margin-top:14px;">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Request &amp; OTP</h3>
+          <p>Hospitals attach a prescription and verify via WhatsApp OTP.</p>
         </div>
-        <div>
-          <span class="section-label">CAN RECEIVE FROM</span>
-          <div id="canReceiveFrom" style="font-weight:700;font-size:16px;margin-top:4px;"></div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>City Matching</h3>
+          <p>Eligible donors in the same city receive private alerts.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Bot Response</h3>
+          <p>Accept or decline actions stay inside WhatsApp.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>QR Cooldown</h3>
+          <p>QR check-in logs 3-month (Male) or 4-month (Female) recovery.</p>
         </div>
       </div>
     </div>
 
-    <!-- How It Works -->
-    <div class="card">
-      <p class="section-label">HOW IT WORKS</p>
-      <h2>Every connection matters.</h2>
-      <div class="form-grid">
-        <div>
-          <h3>01 · Hospitals</h3>
-          <p>Submit blood requirements with a prescription and verify via WhatsApp OTP.</p>
+    <div class="two-col">
+      <div class="panel">
+        <p class="eyebrow">Recognition</p>
+        <h2>Milestone Rewards</h2>
+        <div class="reward-list">
+          <div class="reward-cell"><strong>Verified Badge</strong><span>DigiLocker check via WhatsApp</span></div>
+          <div class="reward-cell"><strong>Milestone Badges</strong><span>Repeat donation tracking</span></div>
+          <div class="reward-cell"><strong>Helmet Stickers</strong><span>Community donor decals</span></div>
+          <div class="reward-cell"><strong>Donor T-Shirts</strong><span>Verified campaign tees</span></div>
         </div>
-        <div>
-          <h3>02 · Matching</h3>
-          <p>Eligible donors in the same city receive instant WhatsApp alerts.</p>
-        </div>
-        <div>
-          <h3>03 · Verified Response</h3>
-          <p>Donors accept or decline directly inside WhatsApp to prevent fake updates.</p>
-        </div>
-        <div>
-          <h3>04 · QR Check-In &amp; Cooldown</h3>
-          <p>Hospitals verify the donor's QR pass, automatically starting a 3-month (Male) or 4-month (Female) recovery cycle.</p>
-        </div>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">FAQ</p>
+        <h2>Quick Answers</h2>
+        <details class="faq-item" open>
+          <summary>Are donor names or numbers public?</summary>
+          <p>No. Availability is grouped by city and blood group; outreach happens privately on WhatsApp.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long is the donation cooldown?</summary>
+          <p>3 months for Male donors and 4 months for Female/Other donors, updated via QR check-in.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are blood requests screened?</summary>
+          <p>Each request requires a prescription upload and a 6-digit WhatsApp OTP on the hospital number.</p>
+        </details>
       </div>
     </div>
 
-    <!-- 4. Milestone Rewards & Verification Preview -->
-    <div class="card">
-      <p class="section-label">DONOR RECOGNITION</p>
-      <h2>Milestone Rewards &amp; Verification</h2>
-      <p>Complete your DigiLocker verification on WhatsApp (<strong>9529740548</strong>) and log donations with your QR pass to unlock community milestones.</p>
-      <div class="reward-grid">
-        <div class="reward-item">
-          <div style="font-size:24px;">✅</div>
-          <h3>Verified Donor Badge</h3>
-          <p>Priority trust status unlocked after DigiLocker verification via our WhatsApp bot.</p>
-        </div>
-        <div class="reward-item">
-          <div style="font-size:24px;">🏅</div>
-          <h3>Milestone Badges</h3>
-          <p>Track verified donations and earn digital recognition at every recovery cycle.</p>
-        </div>
-        <div class="reward-item">
-          <div style="font-size:24px;">🪖</div>
-          <h3>Helmet Stickers</h3>
-          <p>Signature LifeLine blood donor helmet stickers to inspire others on the road.</p>
-        </div>
-        <div class="reward-item">
-          <div style="font-size:24px;">👕</div>
-          <h3>Donor T-Shirts</h3>
-          <p>Limited LifeLine community tees awarded to repeat verified blood donors.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. Partner NGO & CSR Callout -->
-    <div class="card">
-      <div class="partner-bar">
+    <div class="panel">
+      <div class="partner-strip">
         <div>
-          <p class="section-label">COMMUNITY &amp; PARTNERS</p>
-          <h2 style="margin-bottom:6px;">Partner NGO &amp; CSR Network</h2>
-          <p style="margin:0;">Collaborating with grassroots organizations, hospitals, and colleges to keep emergency blood coordination reliable.</p>
-          <div class="partner-pills">
-            <span class="partner-pill">UPAY NGO</span>
-            <span class="partner-pill">Hospital Network</span>
-            <span class="partner-pill">College Drives</span>
+          <p class="eyebrow">Partnerships</p>
+          <h2 style="margin-bottom:4px;">NGO, Hospital &amp; CSR Drives</h2>
+          <div class="partner-tags">
+            <span class="tag">UPAY NGO</span>
+            <span class="tag">Hospital Network</span>
+            <span class="tag">Campus Camps</span>
           </div>
         </div>
-        <a class="btn btn-round" href="https://wa.me/919529740548?text=Hi%20LifeLine%2C%20we%20want%20to%20host%20a%20camp%20or%20partner%20via%20CSR" target="_blank" rel="noopener">Host a Camp / CSR →</a>
+        <a class="btn btn-secondary" href="https://wa.me/919529740548?text=Hi%20LifeLine%2C%20we%20want%20to%20coordinate%20a%20camp%20or%20CSR%20drive" target="_blank" rel="noopener">Coordinate a Drive</a>
       </div>
-    </div>
-
-    <!-- 6. Compact FAQ Accordion -->
-    <div class="card">
-      <p class="section-label">FREQUENTLY ASKED</p>
-      <h2>Quick Answers</h2>
-      <details class="faq-item">
-        <summary>Is my phone number visible on the website?</summary>
-        <p>No. Public pages never list donor phone numbers or full profiles—only grouped city and blood group counts. Alerts are sent privately through our WhatsApp bot.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How long is the cooldown after donating?</summary>
-        <p>3 months for Male donors and 4 months for Female/Other donors. Scanning your QR pass at the hospital automatically updates your next eligible date.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How are blood requests verified?</summary>
-        <p>Every new blood request requires a doctor's prescription upload plus a 6-digit WhatsApp OTP verification on the hospital's contact number.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How do I get my Donor QR Pass or Verified Badge?</summary>
-        <p>Register on the site, then message <strong>"QR"</strong> to our WhatsApp bot at <strong>+91 9529740548</strong> to receive your personal pass and DigiLocker verification link.</p>
-      </details>
     </div>
 
     <div class="notice">
-      <strong>Medical Coordination Notice:</strong> LifeLine is a digital coordination aid only. Final donor eligibility, screening, and cross-matching are always performed by a licensed blood bank.
+      <strong>Coordination notice:</strong> LifeLine assists with donor outreach only. Final screening, eligibility, and cross-matching belong to licensed blood banks.
     </div>
   </div>
 
-  <!-- REGISTER PAGE -->
+  <!-- REGISTER -->
   <section id="register" class="page">
-    <div class="card">
-      <p class="section-label">JOIN THE LIFELINE NETWORK</p>
+    <div class="panel">
+      <p class="eyebrow">Donor Enrollment</p>
       <h2>Become a blood donor</h2>
-      <p>Your phone number stays private. You can complete DigiLocker verification anytime later inside our WhatsApp bot (<strong>9529740548</strong>) to earn the Verified Donor badge.</p>
-
+      <p class="lead">Phone numbers stay private. Complete DigiLocker verification in WhatsApp (<strong>+91 9529740548</strong>) for the Verified badge.</p>
       <form id="donorForm">
         <div class="form-grid">
-          <div>
-            <label for="dname">Full Name</label>
-            <input id="dname" required placeholder="Enter your full name">
-          </div>
-          <div>
-            <label for="age">Age (18–65)</label>
-            <input id="age" type="number" min="18" max="65" required placeholder="Enter your age">
-          </div>
+          <div><label for="dname">Full Name</label><input id="dname" required placeholder="Full name"></div>
+          <div><label for="age">Age (18–65)</label><input id="age" type="number" min="18" max="65" required></div>
           <div>
             <label for="gender">Gender</label>
             <select id="gender" required>
-              <option value="">Select gender</option>
+              <option value="">Select</option>
               <option value="Male">Male (3-month cooldown)</option>
               <option value="Female">Female (4-month cooldown)</option>
               <option value="Other">Other (4-month cooldown)</option>
@@ -556,200 +520,136 @@
           <div>
             <label for="blood">Blood Group</label>
             <select id="blood" required>
-              <option value="">Select blood group</option>
-              <option>A+</option><option>A-</option>
-              <option>B+</option><option>B-</option>
-              <option>AB+</option><option>AB-</option>
-              <option>O+</option><option>O-</option>
+              <option value="">Select</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
             </select>
           </div>
-          <div>
-            <label for="pincode">6-digit PIN Code</label>
-            <input id="pincode" maxlength="6" pattern="\d{6}" required placeholder="e.g. 442401" oninput="lookupPinCity(this.value)">
-          </div>
-          <div>
-            <label for="city">City / District</label>
-            <input id="city" required placeholder="Auto-filled from PIN code">
-          </div>
-          <div>
-            <label for="phone">WhatsApp Phone Number</label>
-            <input id="phone" type="tel" required placeholder="10-digit mobile number">
-          </div>
-          <div>
-            <label for="nextEligibleDate">Next Eligible Donation Date (optional)</label>
-            <input id="nextEligibleDate" type="date">
-          </div>
+          <div><label for="pincode">PIN Code</label><input id="pincode" maxlength="6" pattern="\d{6}" required oninput="lookupPinCity(this.value)"></div>
+          <div><label for="city">City / District</label><input id="city" required></div>
+          <div><label for="phone">WhatsApp Number</label><input id="phone" type="tel" required placeholder="10-digit number"></div>
+          <div><label for="nextEligibleDate">Next Eligible Date (optional)</label><input id="nextEligibleDate" type="date"></div>
         </div>
-        <button class="btn" type="submit">Register as a Donor →</button>
+        <button class="btn" type="submit">Register Donor</button>
       </form>
     </div>
   </section>
 
-  <!-- BLOOD REQUEST PAGE -->
+  <!-- BLOOD REQUEST -->
   <section id="request" class="page">
-    <div class="card">
-      <p class="section-label">HOSPITAL PARTNERS</p>
+    <div class="panel">
+      <p class="eyebrow">Hospital Intake</p>
       <h2>Request blood support</h2>
-      <p>Upload a doctor's prescription and verify the hospital's WhatsApp number with a 6-digit OTP to move your request straight into coordination.</p>
-
+      <p class="lead">Attach a prescription and confirm the hospital WhatsApp number with a 6-digit OTP.</p>
       <form id="requestForm">
         <div class="form-grid">
+          <div><label for="hospital">Hospital Name</label><input id="hospital" required></div>
+          <div><label for="hphone">Hospital WhatsApp</label><input id="hphone" type="tel" required></div>
+          <div><label for="haddress">Address</label><input id="haddress" required></div>
           <div>
-            <label for="hospital">Hospital Name</label>
-            <input id="hospital" required placeholder="Enter hospital name">
-          </div>
-          <div>
-            <label for="hphone">Hospital WhatsApp Number</label>
-            <input id="hphone" type="tel" required placeholder="10-digit or +91 number">
-          </div>
-          <div>
-            <label for="haddress">Hospital Address</label>
-            <input id="haddress" required placeholder="Area / street / landmark">
-          </div>
-          <div>
-            <label for="rgroup">Required Blood Group</label>
+            <label for="rgroup">Blood Group</label>
             <select id="rgroup" required>
-              <option value="">Select blood group</option>
-              <option>A+</option><option>A-</option>
-              <option>B+</option><option>B-</option>
-              <option>AB+</option><option>AB-</option>
-              <option>O+</option><option>O-</option>
+              <option value="">Select</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
             </select>
           </div>
           <div>
-            <label for="component">Component Required</label>
+            <label for="component">Component</label>
             <select id="component">
-              <option>Whole Blood</option>
-              <option>Packed RBCs</option>
-              <option>Platelets</option>
-              <option>Plasma / FFP</option>
+              <option>Whole Blood</option><option>Packed RBCs</option>
+              <option>Platelets</option><option>Plasma / FFP</option>
             </select>
           </div>
-          <div>
-            <label for="units">Units Required</label>
-            <input id="units" type="number" min="1" max="5" required placeholder="1 to 5 units">
-          </div>
-          <div>
-            <label for="rcity">City</label>
-            <input id="rcity" required placeholder="Hospital city">
-          </div>
+          <div><label for="units">Units (1–5)</label><input id="units" type="number" min="1" max="5" required></div>
+          <div><label for="rcity">City</label><input id="rcity" required></div>
           <div>
             <label for="urgency">Urgency</label>
-            <select id="urgency">
-              <option>Normal</option>
-              <option>Urgent</option>
-              <option>Emergency</option>
-            </select>
+            <select id="urgency"><option>Normal</option><option>Urgent</option><option>Emergency</option></select>
           </div>
-          <div style="grid-column: 1 / -1;">
+          <div class="span-2">
             <label for="prescriptionFile">Doctor Prescription (Image or PDF)</label>
             <input id="prescriptionFile" type="file" accept="image/*,.pdf" required>
           </div>
         </div>
-        <button class="btn" id="submitRequestBtn" type="submit">Upload Prescription &amp; Send OTP →</button>
+        <button class="btn" id="submitRequestBtn" type="submit">Upload &amp; Send OTP</button>
       </form>
 
       <div id="otpBox" class="otp-box">
-        <h3 style="margin-top:0;">Verify WhatsApp OTP</h3>
-        <p id="otpHint" style="margin-bottom:12px;">Enter the 6-digit OTP sent to the hospital's WhatsApp number.</p>
+        <h3>Verify WhatsApp OTP</h3>
+        <p id="otpHint" class="lead" style="margin-bottom:10px;">Enter the 6-digit code sent to WhatsApp.</p>
         <div class="otp-row">
-          <input id="otpInput" maxlength="6" placeholder="6-digit OTP" style="max-width:190px;margin-bottom:0;">
-          <button class="btn btn-sm" type="button" onclick="verifyRequestOtp()">Verify OTP</button>
-          <button class="btn btn-secondary btn-sm" type="button" onclick="resendRequestOtp()">Resend OTP</button>
+          <input id="otpInput" maxlength="6" placeholder="6-digit OTP" style="max-width:180px;">
+          <button class="btn btn-sm" type="button" onclick="verifyRequestOtp()">Verify</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="resendRequestOtp()">Resend</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FIND DONORS PAGE -->
+  <!-- FIND DONORS -->
   <section id="donors" class="page">
-    <div class="card">
-      <p class="section-label">LIFELINE DONOR NETWORK</p>
-      <h2>Check eligible donor availability</h2>
-      <p>Grouped by city and blood group for privacy. To alert matched donors, submit a Blood Request or message our WhatsApp bot on <strong>9529740548</strong>.</p>
-
+    <div class="panel">
+      <p class="eyebrow">Availability</p>
+      <h2>Eligible donor counts</h2>
+      <p class="lead">Grouped by city and blood group for privacy.</p>
       <div class="form-grid">
         <div>
           <label for="filter">Blood Group</label>
           <select id="filter" onchange="renderDonors()">
             <option value="">All Blood Groups</option>
-            <option>A+</option><option>A-</option>
-            <option>B+</option><option>B-</option>
-            <option>AB+</option><option>AB-</option>
-            <option>O+</option><option>O-</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
           </select>
         </div>
-        <div>
-          <label for="searchCity">Search by City</label>
-          <input id="searchCity" placeholder="Enter city" oninput="renderDonors()">
-        </div>
+        <div><label for="searchCity">City</label><input id="searchCity" placeholder="Filter by city" oninput="renderDonors()"></div>
       </div>
-
       <div id="donorList"></div>
     </div>
   </section>
 
-  <!-- HOSPITAL QR VERIFICATION PAGE -->
+  <!-- VERIFY QR -->
   <section id="verify" class="page">
-    <div class="card">
-      <p class="section-label">HOSPITAL / NGO CHECK-IN</p>
-      <h2>Verify Donation via Donor QR</h2>
-      <p>Scan the donor's WhatsApp QR pass directly with your camera to auto-fill the payload (<code>LIFELINE_QR:...</code>), then enter the hospital name and verifier secret to log the donation and start their <strong>3-month (Male)</strong> or <strong>4-month (Female)</strong> cooldown.</p>
-
+    <div class="panel">
+      <p class="eyebrow">Check-In</p>
+      <h2>Verify donation via QR</h2>
+      <p class="lead">Scan a donor QR pass to log units and start cooldown.</p>
       <div class="scanner-box">
         <div class="scanner-actions">
-          <button class="btn" type="button" id="startScanBtn" onclick="startQrScanner()">Start Camera Scan</button>
-          <button class="btn btn-secondary" type="button" id="stopScanBtn" onclick="stopQrScanner()" style="display:none;">Stop Camera</button>
+          <button class="btn btn-sm" type="button" id="startScanBtn" onclick="startQrScanner()">Start Camera</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="stopScanBtn" onclick="stopQrScanner()" style="display:none;">Stop Camera</button>
         </div>
         <div id="qrReader"></div>
       </div>
-
       <form id="verifyQrForm">
         <div class="form-grid">
-          <div>
-            <label for="qrPayload">Donor QR Payload</label>
-            <input id="qrPayload" required placeholder="LIFELINE_QR:donor_id:signature">
-          </div>
-          <div>
-            <label for="qrHospital">Hospital / Camp Name</label>
-            <input id="qrHospital" required placeholder="e.g. GMC Chandrapur">
-          </div>
-          <div>
-            <label for="qrUnits">Units Donated</label>
-            <input id="qrUnits" type="number" min="1" max="3" value="1" required>
-          </div>
-          <div>
-            <label for="qrSecret">Verifier Secret (x-cron-secret)</label>
-            <input id="qrSecret" type="password" required placeholder="Enter QR_SIGNING_SECRET">
-          </div>
+          <div><label for="qrPayload">QR Payload</label><input id="qrPayload" required placeholder="LIFELINE_QR:..."></div>
+          <div><label for="qrHospital">Hospital / Camp</label><input id="qrHospital" required></div>
+          <div><label for="qrUnits">Units Donated</label><input id="qrUnits" type="number" min="1" max="3" value="1" required></div>
+          <div><label for="qrSecret">Verifier Secret</label><input id="qrSecret" type="password" required></div>
         </div>
-        <button class="btn" type="submit">Verify Donation &amp; Start Cooldown →</button>
+        <button class="btn" type="submit">Verify &amp; Start Cooldown</button>
       </form>
     </div>
   </section>
 
-  <!-- DASHBOARD PAGE -->
+  <!-- DASHBOARD -->
   <section id="admin" class="page">
-    <div class="card">
-      <p class="section-label">LIFELINE LIVE MONITOR</p>
-      <h2>Central Coordination Dashboard</h2>
-      <p>Review prescriptions, OTP verification status, and incoming requests. Donor Accept/Decline actions remain exclusively inside our verified WhatsApp bot (<strong>9529740548</strong>).</p>
-
-      <div class="stats">
-        <div class="stat"><h2 id="adminDonors">0</h2>Registered Donors</div>
-        <div class="stat"><h2 id="adminRequests">0</h2>Blood Requests</div>
+    <div class="panel">
+      <p class="eyebrow">Coordinator View</p>
+      <h2>Central Dashboard</h2>
+      <p class="lead">Inspect OTP status, signed prescriptions, and pending requests.</p>
+      <div class="metrics">
+        <div class="metric"><strong id="adminDonors">0</strong><span>Registered Donors</span></div>
+        <div class="metric"><strong id="adminRequests">0</strong><span>Blood Requests</span></div>
       </div>
-
-      <h3>Recent Blood Requests</h3>
       <div id="requestList"></div>
     </div>
   </section>
 </main>
 
 <footer>
-  <strong>LifeLine</strong>
-  <p>Blood Donor Coordination and Management System</p>
-  <p>WhatsApp Bot: +91 9529740548 · Coordination aid only — licensed blood banks verify all donations.</p>
+  <strong>LifeLine</strong> · WhatsApp Bot +91 9529740548 · Coordination aid only; licensed blood banks perform screening.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -765,38 +665,30 @@ const PRESCRIPTION_BUCKET = 'prescriptions';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const COMPATIBILITY = {
-  'O-':  { donate: 'Everyone (O-, O+, A-, A+, B-, B+, AB-, AB+)', receive: 'O- only' },
+  'O-':  { donate: 'All groups', receive: 'O- only' },
   'O+':  { donate: 'O+, A+, B+, AB+', receive: 'O-, O+' },
   'A-':  { donate: 'A-, A+, AB-, AB+', receive: 'O-, A-' },
   'A+':  { donate: 'A+, AB+', receive: 'O-, O+, A-, A+' },
   'B-':  { donate: 'B-, B+, AB-, AB+', receive: 'O-, B-' },
   'B+':  { donate: 'B+, AB+', receive: 'O-, O+, B-, B+' },
   'AB-': { donate: 'AB-, AB+', receive: 'O-, A-, B-, AB-' },
-  'AB+': { donate: 'AB+ only', receive: 'Everyone (Universal Recipient)' }
+  'AB+': { donate: 'AB+ only', receive: 'All groups' }
 };
 
 function initCompatibilityStrip() {
-  const chipsEl = document.getElementById('compatChips');
-  const groups = Object.keys(COMPATIBILITY);
-  chipsEl.innerHTML = groups.map(g =>
+  const el = document.getElementById('compatChips');
+  el.innerHTML = Object.keys(COMPATIBILITY).map(g =>
     `<button type="button" class="compat-chip" data-group="${g}" onclick="selectBloodGroup('${g}')">${g}</button>`
   ).join('');
   selectBloodGroup('O-');
 }
-
 function selectBloodGroup(group) {
-  document.querySelectorAll('.compat-chip').forEach(btn => {
-    btn.classList.toggle('active-chip', btn.dataset.group === group);
-  });
+  document.querySelectorAll('.compat-chip').forEach(b => b.classList.toggle('active-chip', b.dataset.group === group));
   document.getElementById('canDonateTo').textContent = COMPATIBILITY[group].donate;
   document.getElementById('canReceiveFrom').textContent = COMPATIBILITY[group].receive;
 }
 
-let donors = [];
-let requests = [];
-let qrScanner = null;
-let activeOtpRequestId = null;
-let activeOtpPhone = '';
+let donors = [], requests = [], qrScanner = null, activeOtpRequestId = null, activeOtpPhone = '';
 
 function showBanner(msg, type = 'success') {
   const b = document.getElementById('globalBanner');
@@ -805,33 +697,22 @@ function showBanner(msg, type = 'success') {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(() => { b.className = 'banner'; }, 7000);
 }
-
 async function showPage(id) {
-  if (id !== 'verify') {
-    await stopQrScanner();
-  }
+  if (id !== 'verify') await stopQrScanner();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.getElementById('homeExtras').style.display = id === 'home' ? 'block' : 'none';
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.toggle('active-nav', btn.dataset.page === id);
-  });
+  document.querySelectorAll('nav button').forEach(btn => btn.classList.toggle('active-nav', btn.dataset.page === id));
   renderAll();
   window.scrollTo(0, 0);
 }
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[c]);
+function escapeHTML(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
-
 function formatIndianPhone(raw) {
   const d = String(raw ?? '').replace(/[^0-9]/g, '');
-  if (d.length === 10) return `+91${d}`;
-  return d ? `+${d}` : '';
+  return d.length === 10 ? `+91${d}` : (d ? `+${d}` : '');
 }
-
 async function lookupPinCity(raw) {
   const pin = raw.replace(/[^0-9]/g, '');
   if (pin.length !== 6) return;
@@ -839,299 +720,146 @@ async function lookupPinCity(raw) {
     const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
     const data = await res.json();
     const po = data?.[0]?.Status === 'Success' ? data[0].PostOffice?.[0] : null;
-    if (po?.District) {
-      document.getElementById('city').value = po.District;
-    }
-  } catch (err) {
-    console.warn('PIN lookup skipped:', err);
-  }
+    if (po?.District) document.getElementById('city').value = po.District;
+  } catch (_) {}
 }
-
 async function startQrScanner() {
-  if (qrScanner || typeof Html5Qrcode === 'undefined') {
-    if (typeof Html5Qrcode === 'undefined') {
-      showBanner('QR scanner library failed to load. Check internet connection.', 'error');
-    }
-    return;
-  }
+  if (qrScanner || typeof Html5Qrcode === 'undefined') return;
   qrScanner = new Html5Qrcode('qrReader');
   document.getElementById('startScanBtn').style.display = 'none';
-  document.getElementById('stopScanBtn').style.display = 'inline-block';
-
+  document.getElementById('stopScanBtn').style.display = 'inline-flex';
   try {
-    await qrScanner.start(
-      { facingMode: 'environment' },
-      { fps: 10, qrbox: { width: 240, height: 240 } },
-      async (decodedText) => {
-        document.getElementById('qrPayload').value = decodedText.trim();
-        await stopQrScanner();
-        showBanner('QR code scanned! Enter hospital name and verifier secret to confirm.');
-      },
-      () => {}
-    );
+    await qrScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 240, height: 240 } }, async (text) => {
+      document.getElementById('qrPayload').value = text.trim();
+      await stopQrScanner();
+      showBanner('QR scanned.');
+    }, () => {});
   } catch (err) {
     await stopQrScanner();
     showBanner('Camera error: ' + (err?.message || err), 'error');
   }
 }
-
 async function stopQrScanner() {
   if (!qrScanner) return;
-  try {
-    await qrScanner.stop();
-    await qrScanner.clear();
-  } catch (_) {}
+  try { await qrScanner.stop(); await qrScanner.clear(); } catch (_) {}
   qrScanner = null;
-  const stopBtn = document.getElementById('stopScanBtn');
-  const startBtn = document.getElementById('startScanBtn');
-  if (stopBtn) stopBtn.style.display = 'none';
-  if (startBtn) startBtn.style.display = 'inline-block';
+  document.getElementById('stopScanBtn').style.display = 'none';
+  document.getElementById('startScanBtn').style.display = 'inline-flex';
 }
-
 async function uploadPrescription(requestId, file) {
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
   const path = `${requestId}/${Date.now()}_${safeName}`;
-  const { error } = await db.storage
-    .from(PRESCRIPTION_BUCKET)
-    .upload(path, file, { upsert: false });
-
+  const { error } = await db.storage.from(PRESCRIPTION_BUCKET).upload(path, file, { upsert: false });
   if (error) throw new Error('Prescription upload failed: ' + error.message);
   return path;
 }
-
 async function sendRequestOtp(requestId, hospitalPhone) {
   const res = await fetch(SEND_OTP_ENDPOINT, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'apikey': SUPABASE_KEY,
-      'Authorization': `Bearer ${SUPABASE_KEY}`
-    },
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
     body: JSON.stringify({ request_id: requestId, hospital_phone: hospitalPhone })
   });
   const data = await res.json();
-  if (!res.ok || !data.ok) {
-    throw new Error(data.error || 'Failed to send OTP');
-  }
+  if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to send OTP');
 }
-
 async function verifyRequestOtp() {
   const otp = document.getElementById('otpInput').value.trim();
-  if (!activeOtpRequestId || otp.length < 4) {
-    showBanner('Enter the 6-digit OTP first.', 'error');
-    return;
-  }
-
+  if (!activeOtpRequestId || otp.length < 4) return showBanner('Enter the 6-digit OTP.', 'error');
   const res = await fetch(VERIFY_OTP_ENDPOINT, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'apikey': SUPABASE_KEY,
-      'Authorization': `Bearer ${SUPABASE_KEY}`
-    },
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` },
     body: JSON.stringify({ request_id: activeOtpRequestId, otp })
   });
   const data = await res.json();
-  if (!res.ok || !data.ok) {
-    showBanner('OTP verification failed: ' + (data.error || res.status), 'error');
-    return;
-  }
-
+  if (!res.ok || !data.ok) return showBanner('OTP failed: ' + (data.error || res.status), 'error');
   document.getElementById('otpBox').style.display = 'none';
   document.getElementById('otpInput').value = '';
   document.getElementById('requestForm').reset();
-  activeOtpRequestId = null;
-  activeOtpPhone = '';
-  await loadData();
-  showPage('admin');
-  showBanner(`Phone verified! Request status is now ${data.status}.`);
+  activeOtpRequestId = null; activeOtpPhone = '';
+  await loadData(); showPage('admin');
+  showBanner(`Verified. Status: ${data.status}.`);
 }
-
 async function resendRequestOtp() {
   if (!activeOtpRequestId || !activeOtpPhone) return;
-  try {
-    await sendRequestOtp(activeOtpRequestId, activeOtpPhone);
-    showBanner('A fresh OTP has been sent via WhatsApp.');
-  } catch (err) {
-    showBanner(err.message, 'error');
-  }
+  try { await sendRequestOtp(activeOtpRequestId, activeOtpPhone); showBanner('OTP resent.'); }
+  catch (err) { showBanner(err.message, 'error'); }
 }
-
 async function openPrescription(path) {
-  const { data, error } = await db.storage
-    .from(PRESCRIPTION_BUCKET)
-    .createSignedUrl(path, 300);
-  if (error || !data?.signedUrl) {
-    showBanner('Could not open prescription: ' + (error?.message || 'check bucket policy'), 'error');
-    return;
-  }
+  const { data, error } = await db.storage.from(PRESCRIPTION_BUCKET).createSignedUrl(path, 300);
+  if (error || !data?.signedUrl) return showBanner('Could not open prescription.', 'error');
   window.open(data.signedUrl, '_blank', 'noopener');
 }
-
 async function updateRequestStatus(id, newStatus, verified) {
-  const { error } = await db
-    .from('blood_requests')
-    .update({ status: newStatus, verified_source: verified })
-    .eq('id', id);
-
-  if (error) {
-    showBanner('Update failed: ' + error.message, 'error');
-    return;
-  }
-
+  const { error } = await db.from('blood_requests').update({ status: newStatus, verified_source: verified }).eq('id', id);
+  if (error) return showBanner('Update failed: ' + error.message, 'error');
   await loadData();
-  showBanner(
-    newStatus === 'Pending'
-      ? 'Request approved and moved to Pending!'
-      : 'Request rejected and cancelled.'
-  );
+  showBanner(newStatus === 'Pending' ? 'Request approved.' : 'Request rejected.');
 }
-
 async function loadData() {
-  const [donorResult, requestResult] = await Promise.all([
-    db.from('donors')
-      .select('id,blood_group,city,available,next_eligible_date'),
-    db.from('blood_requests')
-      .select('*')
-      .order('created_at', { ascending: false })
+  const [donorRes, reqRes] = await Promise.all([
+    db.from('donors').select('id,blood_group,city,available,next_eligible_date'),
+    db.from('blood_requests').select('*').order('created_at', { ascending: false })
   ]);
-
-  if (donorResult.error || requestResult.error) {
-    console.error(donorResult.error, requestResult.error);
-    showBanner('Could not load latest records. Please refresh.', 'error');
-    return;
-  }
-
-  donors = donorResult.data || [];
-  requests = requestResult.data || [];
+  if (donorRes.error || reqRes.error) return showBanner('Could not load records.', 'error');
+  donors = donorRes.data || [];
+  requests = reqRes.data || [];
   renderAll();
 }
-
 function renderDonors() {
   const group = document.getElementById('filter').value;
   const city = document.getElementById('searchCity').value.trim().toLowerCase();
   const today = new Date().toISOString().split('T')[0];
-
-  const list = donors.filter(d =>
-    d.available === true &&
-    (!d.next_eligible_date || d.next_eligible_date <= today) &&
-    (!group || d.blood_group === group) &&
-    (d.city || '').toLowerCase().includes(city)
-  );
-
-  if (!list.length) {
-    document.getElementById('donorList').innerHTML = '<p>No matching eligible donors found.</p>';
-    return;
-  }
-
+  const list = donors.filter(d => d.available === true && (!d.next_eligible_date || d.next_eligible_date <= today) && (!group || d.blood_group === group) && (d.city || '').toLowerCase().includes(city));
+  if (!list.length) return (document.getElementById('donorList').innerHTML = '<p class="lead" style="margin-top:14px;">No matching eligible donors.</p>');
   const buckets = new Map();
   for (const d of list) {
-    const key = `${d.blood_group}__${(d.city || 'Unknown').trim()}`;
-    buckets.set(key, (buckets.get(key) || 0) + 1);
+    const k = `${d.blood_group}__${(d.city || 'Unknown').trim()}`;
+    buckets.set(k, (buckets.get(k) || 0) + 1);
   }
-
-  document.getElementById('donorList').innerHTML = `
-    <div class="notice" style="margin-bottom:14px;">
-      <strong>${list.length} eligible donor(s)</strong> ready for WhatsApp coordination.
-    </div>
-    ${Array.from(buckets.entries()).map(([key, count]) => {
-      const [bg, c] = key.split('__');
-      return `
-        <div class="donor" style="padding:12px 16px;">
-          <div><strong>${escapeHTML(c)}</strong> · <span>${count} eligible donor(s)</span></div>
-          <span class="blood">${escapeHTML(bg)}</span>
-        </div>
-      `;
-    }).join('')}
-  `;
+  document.getElementById('donorList').innerHTML = `<div class="notice" style="margin:14px 0;"><strong>${list.length}</strong> eligible donor(s) matched.</div>` +
+    Array.from(buckets.entries()).map(([k, count]) => {
+      const [bg, c] = k.split('__');
+      return `<div class="row-card"><div><strong>${escapeHTML(c)}</strong> · <span style="color:var(--muted)">${count} available</span></div><span class="blood">${escapeHTML(bg)}</span></div>`;
+    }).join('');
 }
-
 function renderAll() {
   document.getElementById('adminDonors').textContent = donors.length;
   document.getElementById('adminRequests').textContent = requests.length;
-
-  document.getElementById('requestList').innerHTML = requests.length
-    ? requests.map(r => {
-      const s = String(r.status || 'Pending').toLowerCase();
-      const isAwaiting = r.status === 'Awaiting_Verification';
-      const phoneBadge = r.phone_verified
-        ? '<span class="badge verified">OTP Verified</span>'
-        : '<span class="badge">OTP Pending</span>';
-      const rxBtn = r.prescription_url
-        ? `<button class="btn btn-secondary btn-sm" type="button" onclick="openPrescription('${escapeHTML(r.prescription_url)}')">View Prescription</button>`
-        : '';
-      const approveBtns = isAwaiting
-        ? `<button class="btn btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Pending',true)">Approve</button>
-           <button class="btn btn-secondary btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Cancelled',false)">Reject</button>`
-        : '';
-      const actionRow = (rxBtn || approveBtns)
-        ? `<div class="action-row">${rxBtn}${approveBtns}</div>`
-        : '';
-
-      return `
-        <div class="donor">
-          <div>
-            <strong>${escapeHTML(r.hospital_name)}</strong><br>
-            <span>${escapeHTML(r.city)} · ${escapeHTML(r.component_type || 'Whole Blood')} · ${escapeHTML(r.units_pledged ?? 0)}/${escapeHTML(r.units)} unit(s) · ${escapeHTML(r.urgency)}${r.hospital_phone ? ' · ' + escapeHTML(r.hospital_phone) : ''}</span><br>
-            <span class="badge ${s}">${escapeHTML(r.status || 'Pending').replace(/_/g, ' ')}</span>
-            ${phoneBadge}
-            ${actionRow}
-          </div>
-          <span class="blood">${escapeHTML(r.blood_group)}</span>
-        </div>
-      `;
-    }).join('')
-    : '<p>No active blood requests.</p>';
-
+  document.getElementById('requestList').innerHTML = requests.length ? requests.map(r => {
+    const s = String(r.status || 'Pending').toLowerCase();
+    const isAwaiting = r.status === 'Awaiting_Verification';
+    const phoneBadge = r.phone_verified ? '<span class="badge verified">OTP Verified</span>' : '<span class="badge">OTP Pending</span>';
+    const rxBtn = r.prescription_url ? `<button class="btn btn-secondary btn-sm" type="button" onclick="openPrescription('${escapeHTML(r.prescription_url)}')">Prescription</button>` : '';
+    const approveBtns = isAwaiting ? `<button class="btn btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Pending',true)">Approve</button><button class="btn btn-secondary btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Cancelled',false)">Reject</button>` : '';
+    return `<div class="row-card"><div><strong>${escapeHTML(r.hospital_name)}</strong><div style="font-size:13px;color:var(--muted)">${escapeHTML(r.city)} · ${escapeHTML(r.component_type || 'Whole Blood')} · ${escapeHTML(r.units_pledged ?? 0)}/${escapeHTML(r.units)} u · ${escapeHTML(r.urgency)}</div><span class="badge ${s}">${escapeHTML(r.status || 'Pending').replace(/_/g,' ')}</span>${phoneBadge}${(rxBtn||approveBtns)?`<div class="action-row">${rxBtn}${approveBtns}</div>`:''}</div><span class="blood">${escapeHTML(r.blood_group)}</span></div>`;
+  }).join('') : '<p class="lead">No active blood requests.</p>';
   renderDonors();
 }
-
 document.getElementById('donorForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-  const gender = document.getElementById('gender').value;
-  const donor = {
+  const { error } = await db.from('donors').insert({
     full_name: document.getElementById('dname').value.trim(),
     age: Number(document.getElementById('age').value),
-    gender: gender || 'Other',
+    gender: document.getElementById('gender').value || 'Other',
     blood_group: document.getElementById('blood').value,
     pincode: document.getElementById('pincode').value.trim(),
     city: document.getElementById('city').value.trim(),
     phone: formatIndianPhone(document.getElementById('phone').value),
-    available: true,
-    outreach_opt_in: true,
-    opt_in_source: 'website',
-    opt_in_at: new Date().toISOString(),
-    data_source: 'website',
+    available: true, outreach_opt_in: true, opt_in_source: 'website',
+    opt_in_at: new Date().toISOString(), data_source: 'website',
     verification_status: 'unverified',
     next_eligible_date: document.getElementById('nextEligibleDate').value || null
-  };
-
-  const { error } = await db.from('donors').insert(donor);
-  if (error) {
-    showBanner('Registration failed: ' + error.message, 'error');
-    return;
-  }
-
-  this.reset();
-  await loadData();
-  showPage('donors');
-  showBanner('Donor registered! Message "QR" to our WhatsApp bot (9529740548) to get your Donor QR Pass.');
+  });
+  if (error) return showBanner('Registration failed: ' + error.message, 'error');
+  this.reset(); await loadData(); showPage('donors'); showBanner('Donor registered.');
 });
-
 document.getElementById('requestForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-  const fileInput = document.getElementById('prescriptionFile');
-  const file = fileInput.files?.[0];
-  if (!file) {
-    showBanner('Please attach a doctor prescription (image or PDF).', 'error');
-    return;
-  }
-
-  const submitBtn = document.getElementById('submitRequestBtn');
-  submitBtn.disabled = true;
-
+  const file = document.getElementById('prescriptionFile').files?.[0];
+  if (!file) return showBanner('Attach a prescription file.', 'error');
+  const btn = document.getElementById('submitRequestBtn'); btn.disabled = true;
   try {
-    const requestPayload = {
+    const payload = {
       hospital_name: document.getElementById('hospital').value.trim(),
       hospital_phone: formatIndianPhone(document.getElementById('hphone').value),
       hospital_address: document.getElementById('haddress').value.trim(),
@@ -1141,83 +869,38 @@ document.getElementById('requestForm').addEventListener('submit', async function
       units_pledged: 0,
       city: document.getElementById('rcity').value.trim(),
       urgency: document.getElementById('urgency').value,
-      status: 'Awaiting_Verification',
-      verified_source: false,
-      phone_verified: false
+      status: 'Awaiting_Verification', verified_source: false, phone_verified: false
     };
-
-    const { data: created, error: insertErr } = await db
-      .from('blood_requests')
-      .insert(requestPayload)
-      .select('id')
-      .single();
-
-    if (insertErr || !created) {
-      throw new Error('Request failed: ' + (insertErr?.message || 'unknown error'));
-    }
-
-    const prescriptionPath = await uploadPrescription(created.id, file);
-    const { error: rxErr } = await db
-      .from('blood_requests')
-      .update({ prescription_url: prescriptionPath })
-      .eq('id', created.id);
-
-    if (rxErr) {
-      throw new Error('Failed to save prescription link: ' + rxErr.message);
-    }
-
-    await sendRequestOtp(created.id, requestPayload.hospital_phone);
-
-    activeOtpRequestId = created.id;
-    activeOtpPhone = requestPayload.hospital_phone;
-    document.getElementById('otpHint').textContent =
-      `Enter the 6-digit OTP sent to ${requestPayload.hospital_phone} via WhatsApp.`;
+    const { data: created, error: insErr } = await db.from('blood_requests').insert(payload).select('id').single();
+    if (insErr || !created) throw new Error(insErr?.message || 'Insert failed');
+    const path = await uploadPrescription(created.id, file);
+    await db.from('blood_requests').update({ prescription_url: path }).eq('id', created.id);
+    await sendRequestOtp(created.id, payload.hospital_phone);
+    activeOtpRequestId = created.id; activeOtpPhone = payload.hospital_phone;
+    document.getElementById('otpHint').textContent = `Enter the 6-digit OTP sent to ${payload.hospital_phone}.`;
     document.getElementById('otpBox').style.display = 'block';
-    document.getElementById('otpInput').focus();
-    await loadData();
-    showBanner('Prescription uploaded and OTP sent! Enter the 6-digit code below to verify.');
-  } catch (err) {
-    showBanner(err.message || 'Submission failed.', 'error');
-  } finally {
-    submitBtn.disabled = false;
-  }
+    await loadData(); showBanner('Prescription uploaded and OTP sent.');
+  } catch (err) { showBanner(err.message, 'error'); } finally { btn.disabled = false; }
 });
-
 document.getElementById('verifyQrForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-  const payload = {
-    qr_payload: document.getElementById('qrPayload').value.trim(),
-    hospital_name: document.getElementById('qrHospital').value.trim(),
-    units_donated: Number(document.getElementById('qrUnits').value)
-  };
-  const secret = document.getElementById('qrSecret').value.trim();
-
   try {
     const res = await fetch(VERIFY_ENDPOINT, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-cron-secret': secret
-      },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json', 'x-cron-secret': document.getElementById('qrSecret').value.trim() },
+      body: JSON.stringify({
+        qr_payload: document.getElementById('qrPayload').value.trim(),
+        hospital_name: document.getElementById('qrHospital').value.trim(),
+        units_donated: Number(document.getElementById('qrUnits').value)
+      })
     });
     const data = await res.json();
-    if (!res.ok || !data.ok) {
-      showBanner('Verification failed: ' + (data.error || res.status), 'error');
-      return;
-    }
-    this.reset();
-    await loadData();
-    showBanner(`Verified ${data.donor_name} (${data.blood_group}). Next eligible date set to ${data.next_eligible_date} (${data.cooldown_days}-day cooldown).`);
-  } catch (err) {
-    showBanner('Network error calling verify endpoint: ' + err.message, 'error');
-  }
+    if (!res.ok || !data.ok) return showBanner('Verification failed: ' + (data.error || res.status), 'error');
+    this.reset(); await loadData();
+    showBanner(`Verified ${data.donor_name}. Next eligible: ${data.next_eligible_date}.`);
+  } catch (err) { showBanner('Network error: ' + err.message, 'error'); }
 });
-
-window.addEventListener('beforeunload', () => {
-  stopQrScanner();
-});
-
+window.addEventListener('beforeunload', stopQrScanner);
 initCompatibilityStrip();
 loadData();
 </script>
