@@ -112,6 +112,7 @@
   .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
   .btn-secondary { background: #4b5563; }
   .btn-secondary:hover { background: #374151; }
+  .btn-sm { padding: 7px 14px; font-size: 13px; border-radius: 8px; }
   .btn-light { background: #fff; color: var(--red-dark); border-radius: 40px; }
   .btn-light:hover { background: #fff0f2; }
   .btn-round { border-radius: 40px; }
@@ -206,6 +207,12 @@
     gap: 12px;
     flex-wrap: wrap;
   }
+  .action-row {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .blood {
     background: #fff0f2;
     color: var(--red);
@@ -227,7 +234,7 @@
   }
   .badge.pending, .badge.awaiting_verification { background: #fff4e5; color: #9a5b00; }
   .badge.accepted, .badge.verified { background: #e6f4ea; color: #1e7e34; }
-  .badge.declined, .badge.closed { background: #fdecea; color: #b71c1c; }
+  .badge.declined, .badge.closed, .badge.cancelled { background: #fdecea; color: #b71c1c; }
   .notice {
     background: #fff8e9;
     border-left: 4px solid #d49b27;
@@ -405,7 +412,7 @@
     <div class="card">
       <p class="section-label">HOSPITAL PARTNERS</p>
       <h2>Request blood support</h2>
-      <p>To prevent fake alerts, new web requests enter <strong>Awaiting Verification</strong> until a LifeLine coordinator approves them.</p>
+      <p>To prevent fake alerts, new web requests enter <strong>Awaiting Verification</strong> until a LifeLine coordinator approves them on the Dashboard.</p>
 
       <form id="requestForm">
         <div class="form-grid">
@@ -529,12 +536,12 @@
     </div>
   </section>
 
-  <!-- DASHBOARD PAGE (READ-ONLY FOR SECURITY) -->
+  <!-- DASHBOARD PAGE -->
   <section id="admin" class="page">
     <div class="card">
       <p class="section-label">LIFELINE LIVE MONITOR</p>
       <h2>Central Coordination Dashboard</h2>
-      <p>Live read-only view. To protect emergencies from tampering, donor Accept/Decline actions are handled exclusively through our verified WhatsApp bot (<strong>9529740548</strong>).</p>
+      <p>Review incoming website blood requests and approve or reject requests showing <strong>Awaiting Verification</strong>. Donor Accept/Decline actions remain exclusively inside our verified WhatsApp bot (<strong>9529740548</strong>).</p>
 
       <div class="stats">
         <div class="stat"><h2 id="adminDonors">0</h2>Registered Donors</div>
@@ -664,12 +671,31 @@ async function stopQrScanner() {
   if (startBtn) startBtn.style.display = 'inline-block';
 }
 
+async function updateRequestStatus(id, newStatus, verified) {
+  const { error } = await db
+    .from('blood_requests')
+    .update({ status: newStatus, verified_source: verified })
+    .eq('id', id);
+
+  if (error) {
+    showBanner('Update failed: ' + error.message, 'error');
+    return;
+  }
+
+  await loadData();
+  showBanner(
+    newStatus === 'Pending'
+      ? 'Request approved and moved to Pending!'
+      : 'Request rejected and cancelled.'
+  );
+}
+
 async function loadData() {
   const [donorResult, requestResult] = await Promise.all([
     db.from('donors')
       .select('id,full_name,blood_group,gender,city,available,next_eligible_date,verification_status'),
     db.from('blood_requests')
-      .select('id,hospital_name,blood_group,component_type,units,units_pledged,city,urgency,status,created_at')
+      .select('id,hospital_name,hospital_phone,blood_group,component_type,units,units_pledged,city,urgency,status,created_at')
       .order('created_at', { ascending: false })
   ]);
 
@@ -738,12 +764,20 @@ function renderAll() {
   document.getElementById('requestList').innerHTML = requests.length
     ? requests.map(r => {
       const s = String(r.status || 'Pending').toLowerCase();
+      const isAwaiting = r.status === 'Awaiting_Verification';
+      const actionBtns = isAwaiting
+        ? `<div class="action-row">
+             <button class="btn btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Pending',true)">Approve</button>
+             <button class="btn btn-secondary btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Cancelled',false)">Reject</button>
+           </div>`
+        : '';
       return `
         <div class="donor">
           <div>
             <strong>${escapeHTML(r.hospital_name)}</strong><br>
-            <span>${escapeHTML(r.city)} · ${escapeHTML(r.component_type || 'Whole Blood')} · ${escapeHTML(r.units_pledged ?? 0)}/${escapeHTML(r.units)} unit(s) · ${escapeHTML(r.urgency)}</span><br>
+            <span>${escapeHTML(r.city)} · ${escapeHTML(r.component_type || 'Whole Blood')} · ${escapeHTML(r.units_pledged ?? 0)}/${escapeHTML(r.units)} unit(s) · ${escapeHTML(r.urgency)}${r.hospital_phone ? ' · ' + escapeHTML(r.hospital_phone) : ''}</span><br>
             <span class="badge ${s}">${escapeHTML(r.status || 'Pending').replace(/_/g, ' ')}</span>
+            ${actionBtns}
           </div>
           <span class="blood">${escapeHTML(r.blood_group)}</span>
         </div>
