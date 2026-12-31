@@ -108,6 +108,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s ease;
+    text-decoration: none;
   }
   .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
   .btn-secondary { background: #4b5563; }
@@ -160,6 +161,89 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
+  }
+  .compat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .compat-chip {
+    border: 1px solid var(--border);
+    background: #faf9f7;
+    color: var(--ink);
+    padding: 9px 18px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  .compat-chip:hover, .compat-chip.active-chip {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  .compat-result {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    background: #faf9f7;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .reward-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .reward-item {
+    background: #faf9f7;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .reward-item h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+  .reward-item p { margin: 0; font-size: 14px; }
+  .partner-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .partner-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .partner-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #fff0f2;
+    color: var(--red-dark);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  details.faq-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: #faf9f7;
+  }
+  details.faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  details.faq-item p {
+    margin: 10px 0 0;
+    font-size: 14px;
   }
   label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
   input, select {
@@ -281,7 +365,7 @@
     nav { justify-content: center; }
     nav button { padding: 7px 10px; font-size: 13px; }
     .hero-image { min-height: 520px; padding: 60px 22px; }
-    .form-grid { grid-template-columns: 1fr; }
+    .form-grid, .compat-result { grid-template-columns: 1fr; }
     .card { padding: 18px; }
   }
 </style>
@@ -326,15 +410,27 @@
 <main>
   <div id="globalBanner" class="banner"></div>
 
-  <!-- HOME STATS & HOW IT WORKS -->
+  <!-- HOME CONTENT (NO STATS BAR) -->
   <div id="homeExtras">
-    <div class="stats">
-      <div class="card stat"><h2 id="totalDonors">0</h2>Registered Donors</div>
-      <div class="card stat"><h2 id="totalRequests">0</h2>Blood Requests</div>
-      <div class="card stat"><h2>3</h2>Partner NGOs</div>
-      <div class="card stat"><h2>24/7</h2>WhatsApp Coordination</div>
+    <!-- 1. Blood Type Compatibility Strip -->
+    <div class="card">
+      <p class="section-label">QUICK REFERENCE</p>
+      <h2>Blood Type Compatibility</h2>
+      <p>Tap a blood group to see who it can donate to and receive red blood cells from.</p>
+      <div class="compat-chips" id="compatChips"></div>
+      <div class="compat-result">
+        <div>
+          <span class="section-label">CAN DONATE TO</span>
+          <div id="canDonateTo" style="font-weight:700;font-size:16px;margin-top:4px;"></div>
+        </div>
+        <div>
+          <span class="section-label">CAN RECEIVE FROM</span>
+          <div id="canReceiveFrom" style="font-weight:700;font-size:16px;margin-top:4px;"></div>
+        </div>
+      </div>
     </div>
 
+    <!-- How It Works -->
     <div class="card">
       <p class="section-label">HOW IT WORKS</p>
       <h2>Every connection matters.</h2>
@@ -356,6 +452,74 @@
           <p>Hospitals verify the donor's QR pass, automatically starting a 3-month (Male) or 4-month (Female) recovery cycle.</p>
         </div>
       </div>
+    </div>
+
+    <!-- 4. Milestone Rewards & Verification Preview -->
+    <div class="card">
+      <p class="section-label">DONOR RECOGNITION</p>
+      <h2>Milestone Rewards &amp; Verification</h2>
+      <p>Complete your DigiLocker verification on WhatsApp (<strong>9529740548</strong>) and log donations with your QR pass to unlock community milestones.</p>
+      <div class="reward-grid">
+        <div class="reward-item">
+          <div style="font-size:24px;">✅</div>
+          <h3>Verified Donor Badge</h3>
+          <p>Priority trust status unlocked after DigiLocker verification via our WhatsApp bot.</p>
+        </div>
+        <div class="reward-item">
+          <div style="font-size:24px;">🏅</div>
+          <h3>Milestone Badges</h3>
+          <p>Track verified donations and earn digital recognition at every recovery cycle.</p>
+        </div>
+        <div class="reward-item">
+          <div style="font-size:24px;">🪖</div>
+          <h3>Helmet Stickers</h3>
+          <p>Signature LifeLine blood donor helmet stickers to inspire others on the road.</p>
+        </div>
+        <div class="reward-item">
+          <div style="font-size:24px;">👕</div>
+          <h3>Donor T-Shirts</h3>
+          <p>Limited LifeLine community tees awarded to repeat verified blood donors.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Partner NGO & CSR Callout -->
+    <div class="card">
+      <div class="partner-bar">
+        <div>
+          <p class="section-label">COMMUNITY &amp; PARTNERS</p>
+          <h2 style="margin-bottom:6px;">Partner NGO &amp; CSR Network</h2>
+          <p style="margin:0;">Collaborating with grassroots organizations, hospitals, and colleges to keep emergency blood coordination reliable.</p>
+          <div class="partner-pills">
+            <span class="partner-pill">UPAY NGO</span>
+            <span class="partner-pill">Hospital Network</span>
+            <span class="partner-pill">College Drives</span>
+          </div>
+        </div>
+        <a class="btn btn-round" href="https://wa.me/919529740548?text=Hi%20LifeLine%2C%20we%20want%20to%20host%20a%20camp%20or%20partner%20via%20CSR" target="_blank" rel="noopener">Host a Camp / CSR →</a>
+      </div>
+    </div>
+
+    <!-- 6. Compact FAQ Accordion -->
+    <div class="card">
+      <p class="section-label">FREQUENTLY ASKED</p>
+      <h2>Quick Answers</h2>
+      <details class="faq-item">
+        <summary>Is my phone number visible on the website?</summary>
+        <p>No. Public pages never list donor phone numbers or full profiles—only grouped city and blood group counts. Alerts are sent privately through our WhatsApp bot.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How long is the cooldown after donating?</summary>
+        <p>3 months for Male donors and 4 months for Female/Other donors. Scanning your QR pass at the hospital automatically updates your next eligible date.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How are blood requests verified?</summary>
+        <p>Every new blood request requires a doctor's prescription upload plus a 6-digit WhatsApp OTP verification on the hospital's contact number.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I get my Donor QR Pass or Verified Badge?</summary>
+        <p>Register on the site, then message <strong>"QR"</strong> to our WhatsApp bot at <strong>+91 9529740548</strong> to receive your personal pass and DigiLocker verification link.</p>
+      </details>
     </div>
 
     <div class="notice">
@@ -600,6 +764,34 @@ const VERIFY_OTP_ENDPOINT = `${WORKER_BASE}/verify-request-otp`;
 const PRESCRIPTION_BUCKET = 'prescriptions';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+const COMPATIBILITY = {
+  'O-':  { donate: 'Everyone (O-, O+, A-, A+, B-, B+, AB-, AB+)', receive: 'O- only' },
+  'O+':  { donate: 'O+, A+, B+, AB+', receive: 'O-, O+' },
+  'A-':  { donate: 'A-, A+, AB-, AB+', receive: 'O-, A-' },
+  'A+':  { donate: 'A+, AB+', receive: 'O-, O+, A-, A+' },
+  'B-':  { donate: 'B-, B+, AB-, AB+', receive: 'O-, B-' },
+  'B+':  { donate: 'B+, AB+', receive: 'O-, O+, B-, B+' },
+  'AB-': { donate: 'AB-, AB+', receive: 'O-, A-, B-, AB-' },
+  'AB+': { donate: 'AB+ only', receive: 'Everyone (Universal Recipient)' }
+};
+
+function initCompatibilityStrip() {
+  const chipsEl = document.getElementById('compatChips');
+  const groups = Object.keys(COMPATIBILITY);
+  chipsEl.innerHTML = groups.map(g =>
+    `<button type="button" class="compat-chip" data-group="${g}" onclick="selectBloodGroup('${g}')">${g}</button>`
+  ).join('');
+  selectBloodGroup('O-');
+}
+
+function selectBloodGroup(group) {
+  document.querySelectorAll('.compat-chip').forEach(btn => {
+    btn.classList.toggle('active-chip', btn.dataset.group === group);
+  });
+  document.getElementById('canDonateTo').textContent = COMPATIBILITY[group].donate;
+  document.getElementById('canReceiveFrom').textContent = COMPATIBILITY[group].receive;
+}
+
 let donors = [];
 let requests = [];
 let qrScanner = null;
@@ -800,7 +992,7 @@ async function loadData() {
     db.from('donors')
       .select('id,blood_group,city,available,next_eligible_date'),
     db.from('blood_requests')
-      .select('id,hospital_name,hospital_phone,blood_group,component_type,units,units_pledged,city,urgency,status,phone_verified,prescription_url,created_at')
+      .select('*')
       .order('created_at', { ascending: false })
   ]);
 
@@ -855,9 +1047,7 @@ function renderDonors() {
 }
 
 function renderAll() {
-  document.getElementById('totalDonors').textContent = donors.length;
   document.getElementById('adminDonors').textContent = donors.length;
-  document.getElementById('totalRequests').textContent = requests.length;
   document.getElementById('adminRequests').textContent = requests.length;
 
   document.getElementById('requestList').innerHTML = requests.length
@@ -1028,6 +1218,7 @@ window.addEventListener('beforeunload', () => {
   stopQrScanner();
 });
 
+initCompatibilityStrip();
 loadData();
 </script>
 </body>
