@@ -110,6 +110,8 @@
     transition: 0.2s ease;
   }
   .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-secondary { background: #4b5563; }
+  .btn-secondary:hover { background: #374151; }
   .btn-light { background: #fff; color: var(--red-dark); border-radius: 40px; }
   .btn-light:hover { background: #fff0f2; }
   .btn-round { border-radius: 40px; }
@@ -172,6 +174,25 @@
   input:focus, select:focus {
     outline: 2px solid rgba(165,29,54,0.16);
     border-color: var(--red);
+  }
+  .scanner-box {
+    margin-bottom: 18px;
+    padding: 16px;
+    border: 1px dashed #d6d1cb;
+    border-radius: 14px;
+    background: #faf9f7;
+  }
+  .scanner-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  #qrReader {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 12px;
+    overflow: hidden;
   }
   .donor {
     background: #fff;
@@ -474,7 +495,15 @@
     <div class="card">
       <p class="section-label">HOSPITAL / NGO CHECK-IN</p>
       <h2>Verify Donation via Donor QR</h2>
-      <p>Enter the donor's scanned QR payload (<code>LIFELINE_QR:...</code>) to log a verified donation, send a WhatsApp thank-you, and automatically start their <strong>3-month (Male)</strong> or <strong>4-month (Female)</strong> cooldown.</p>
+      <p>Scan the donor's WhatsApp QR pass directly with your camera to auto-fill the payload (<code>LIFELINE_QR:...</code>), then enter the hospital name and verifier secret to log the donation and start their <strong>3-month (Male)</strong> or <strong>4-month (Female)</strong> cooldown.</p>
+
+      <div class="scanner-box">
+        <div class="scanner-actions">
+          <button class="btn" type="button" id="startScanBtn" onclick="startQrScanner()">Start Camera Scan</button>
+          <button class="btn btn-secondary" type="button" id="stopScanBtn" onclick="stopQrScanner()" style="display:none;">Stop Camera</button>
+        </div>
+        <div id="qrReader"></div>
+      </div>
 
       <form id="verifyQrForm">
         <div class="form-grid">
@@ -528,6 +557,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
 <script>
 const SUPABASE_URL = 'https://iedactumukdsuxevwacs.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_RFqW0wUhdTqw5vQP9SR0fw_fqS0v66-';
@@ -536,6 +566,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let donors = [];
 let requests = [];
+let qrScanner = null;
 
 function showBanner(msg, type = 'success') {
   const b = document.getElementById('globalBanner');
@@ -545,7 +576,10 @@ function showBanner(msg, type = 'success') {
   setTimeout(() => { b.className = 'banner'; }, 7000);
 }
 
-function showPage(id) {
+async function showPage(id) {
+  if (id !== 'verify') {
+    await stopQrScanner();
+  }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.getElementById('homeExtras').style.display = id === 'home' ? 'block' : 'none';
@@ -587,6 +621,47 @@ async function lookupPinCity(raw) {
   } catch (err) {
     console.warn('PIN lookup skipped:', err);
   }
+}
+
+async function startQrScanner() {
+  if (qrScanner || typeof Html5Qrcode === 'undefined') {
+    if (typeof Html5Qrcode === 'undefined') {
+      showBanner('QR scanner library failed to load. Check internet connection.', 'error');
+    }
+    return;
+  }
+  qrScanner = new Html5Qrcode('qrReader');
+  document.getElementById('startScanBtn').style.display = 'none';
+  document.getElementById('stopScanBtn').style.display = 'inline-block';
+
+  try {
+    await qrScanner.start(
+      { facingMode: 'environment' },
+      { fps: 10, qrbox: { width: 240, height: 240 } },
+      async (decodedText) => {
+        document.getElementById('qrPayload').value = decodedText.trim();
+        await stopQrScanner();
+        showBanner('QR code scanned! Enter hospital name and verifier secret to confirm.');
+      },
+      () => {}
+    );
+  } catch (err) {
+    await stopQrScanner();
+    showBanner('Camera error: ' + (err?.message || err), 'error');
+  }
+}
+
+async function stopQrScanner() {
+  if (!qrScanner) return;
+  try {
+    await qrScanner.stop();
+    await qrScanner.clear();
+  } catch (_) {}
+  qrScanner = null;
+  const stopBtn = document.getElementById('stopScanBtn');
+  const startBtn = document.getElementById('startScanBtn');
+  if (stopBtn) stopBtn.style.display = 'none';
+  if (startBtn) startBtn.style.display = 'inline-block';
 }
 
 async function loadData() {
@@ -768,6 +843,10 @@ document.getElementById('verifyQrForm').addEventListener('submit', async functio
   } catch (err) {
     showBanner('Network error calling verify endpoint: ' + err.message, 'error');
   }
+});
+
+window.addEventListener('beforeunload', () => {
+  stopQrScanner();
 });
 
 loadData();
