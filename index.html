@@ -501,8 +501,8 @@
   <section id="donors" class="page">
     <div class="card">
       <p class="section-label">LIFELINE DONOR NETWORK</p>
-      <h2>Find an eligible blood donor</h2>
-      <p>Names are masked and phone numbers are protected. To alert matched donors, submit a Blood Request or message our WhatsApp bot on <strong>9529740548</strong>.</p>
+      <h2>Check eligible donor availability</h2>
+      <p>Individual donor profiles are hidden for privacy. To alert matched donors, submit a Blood Request or message our WhatsApp bot on <strong>9529740548</strong>.</p>
 
       <div class="form-grid">
         <div>
@@ -578,9 +578,6 @@
 
       <h3>Recent Blood Requests</h3>
       <div id="requestList"></div>
-
-      <h3 style="margin-top:24px;">Registered Donors</h3>
-      <div id="adminDonorList"></div>
     </div>
   </section>
 </main>
@@ -635,12 +632,6 @@ function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[c]);
-}
-
-function maskDonorName(fullName) {
-  const parts = String(fullName ?? 'Registered donor').trim().split(/\s+/);
-  if (parts.length <= 1) return parts[0];
-  return `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.`;
 }
 
 function formatIndianPhone(raw) {
@@ -807,7 +798,7 @@ async function updateRequestStatus(id, newStatus, verified) {
 async function loadData() {
   const [donorResult, requestResult] = await Promise.all([
     db.from('donors')
-      .select('id,full_name,blood_group,gender,city,available,next_eligible_date,verification_status'),
+      .select('id,blood_group,city,available,next_eligible_date'),
     db.from('blood_requests')
       .select('id,hospital_name,hospital_phone,blood_group,component_type,units,units_pledged,city,urgency,status,phone_verified,prescription_url,created_at')
       .order('created_at', { ascending: false })
@@ -836,20 +827,11 @@ function renderDonors() {
     (d.city || '').toLowerCase().includes(city)
   );
 
+  const labelGroup = group ? ` <strong>${escapeHTML(group)}</strong>` : '';
+  const labelCity = city ? ` in <strong>${escapeHTML(city)}</strong>` : '';
+
   document.getElementById('donorList').innerHTML = list.length
-    ? list.map(d => {
-      const isVerified = d.verification_status === 'digilocker_verified';
-      return `
-        <div class="donor">
-          <div>
-            <strong>${escapeHTML(maskDonorName(d.full_name))}</strong>
-            <span class="badge ${isVerified ? 'verified' : ''}">${isVerified ? '✅ Verified' : 'Unverified'}</span><br>
-            <span>${escapeHTML(d.city)}${d.gender ? ' · ' + escapeHTML(d.gender) : ''} · Eligible &amp; Available</span>
-          </div>
-          <span class="blood">${escapeHTML(d.blood_group)}</span>
-        </div>
-      `;
-    }).join('')
+    ? `<div class="notice"><strong>${list.length} eligible donor(s)</strong>${labelGroup}${labelCity} match your search. For privacy, donor profiles are not listed—submit a <strong>Blood Request</strong> or message our WhatsApp bot (<strong>9529740548</strong>) to alert them.</div>`
     : '<p>No matching eligible donors found.</p>';
 }
 
@@ -858,22 +840,6 @@ function renderAll() {
   document.getElementById('adminDonors').textContent = donors.length;
   document.getElementById('totalRequests').textContent = requests.length;
   document.getElementById('adminRequests').textContent = requests.length;
-
-  document.getElementById('adminDonorList').innerHTML = donors.length
-    ? donors.map(d => {
-      const isVerified = d.verification_status === 'digilocker_verified';
-      return `
-        <div class="donor">
-          <div>
-            <strong>${escapeHTML(maskDonorName(d.full_name))}</strong>
-            <span class="badge ${isVerified ? 'verified' : ''}">${isVerified ? '✅ Verified' : 'Unverified'}</span><br>
-            <span>${escapeHTML(d.city)}${d.gender ? ' · ' + escapeHTML(d.gender) : ''} · ${d.available ? 'Available' : 'Unavailable'}${d.next_eligible_date ? ' · Next eligible: ' + escapeHTML(d.next_eligible_date) : ''}</span>
-          </div>
-          <span class="blood">${escapeHTML(d.blood_group)}</span>
-        </div>
-      `;
-    }).join('')
-    : '<p>No donors registered yet.</p>';
 
   document.getElementById('requestList').innerHTML = requests.length
     ? requests.map(r => {
