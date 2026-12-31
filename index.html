@@ -176,6 +176,20 @@
     outline: 2px solid rgba(165,29,54,0.16);
     border-color: var(--red);
   }
+  .otp-box {
+    display: none;
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid #E9E7E4;
+    border-radius: 14px;
+    background: #faf9f7;
+  }
+  .otp-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
   .scanner-box {
     margin-bottom: 18px;
     padding: 16px;
@@ -233,7 +247,7 @@
     margin-right: 4px;
   }
   .badge.pending, .badge.awaiting_verification { background: #fff4e5; color: #9a5b00; }
-  .badge.accepted, .badge.verified { background: #e6f4ea; color: #1e7e34; }
+  .badge.accepted, .badge.verified, .badge.fulfilled { background: #e6f4ea; color: #1e7e34; }
   .badge.declined, .badge.closed, .badge.cancelled { background: #fdecea; color: #b71c1c; }
   .notice {
     background: #fff8e9;
@@ -327,7 +341,7 @@
       <div class="form-grid">
         <div>
           <h3>01 · Hospitals</h3>
-          <p>Submit blood requirements specifying group, component, units, and urgency.</p>
+          <p>Submit blood requirements with a prescription and verify via WhatsApp OTP.</p>
         </div>
         <div>
           <h3>02 · Matching</h3>
@@ -412,7 +426,7 @@
     <div class="card">
       <p class="section-label">HOSPITAL PARTNERS</p>
       <h2>Request blood support</h2>
-      <p>To prevent fake alerts, new web requests enter <strong>Awaiting Verification</strong> until a LifeLine coordinator approves them on the Dashboard.</p>
+      <p>Upload a doctor's prescription and verify the hospital's WhatsApp number with a 6-digit OTP to move your request straight into coordination.</p>
 
       <form id="requestForm">
         <div class="form-grid">
@@ -421,7 +435,7 @@
             <input id="hospital" required placeholder="Enter hospital name">
           </div>
           <div>
-            <label for="hphone">Hospital Contact Number</label>
+            <label for="hphone">Hospital WhatsApp Number</label>
             <input id="hphone" type="tel" required placeholder="10-digit or +91 number">
           </div>
           <div>
@@ -463,9 +477,23 @@
               <option>Emergency</option>
             </select>
           </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="prescriptionFile">Doctor Prescription (Image or PDF)</label>
+            <input id="prescriptionFile" type="file" accept="image/*,.pdf" required>
+          </div>
         </div>
-        <button class="btn" type="submit">Submit Blood Request →</button>
+        <button class="btn" id="submitRequestBtn" type="submit">Upload Prescription &amp; Send OTP →</button>
       </form>
+
+      <div id="otpBox" class="otp-box">
+        <h3 style="margin-top:0;">Verify WhatsApp OTP</h3>
+        <p id="otpHint" style="margin-bottom:12px;">Enter the 6-digit OTP sent to the hospital's WhatsApp number.</p>
+        <div class="otp-row">
+          <input id="otpInput" maxlength="6" placeholder="6-digit OTP" style="max-width:190px;margin-bottom:0;">
+          <button class="btn btn-sm" type="button" onclick="verifyRequestOtp()">Verify OTP</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="resendRequestOtp()">Resend OTP</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -541,7 +569,7 @@
     <div class="card">
       <p class="section-label">LIFELINE LIVE MONITOR</p>
       <h2>Central Coordination Dashboard</h2>
-      <p>Review incoming website blood requests and approve or reject requests showing <strong>Awaiting Verification</strong>. Donor Accept/Decline actions remain exclusively inside our verified WhatsApp bot (<strong>9529740548</strong>).</p>
+      <p>Review prescriptions, OTP verification status, and incoming requests. Donor Accept/Decline actions remain exclusively inside our verified WhatsApp bot (<strong>9529740548</strong>).</p>
 
       <div class="stats">
         <div class="stat"><h2 id="adminDonors">0</h2>Registered Donors</div>
@@ -568,12 +596,18 @@
 <script>
 const SUPABASE_URL = 'https://iedactumukdsuxevwacs.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_RFqW0wUhdTqw5vQP9SR0fw_fqS0v66-';
-const VERIFY_ENDPOINT = `${SUPABASE_URL}/functions/v1/clever-worker/verify-donation`;
+const WORKER_BASE = `${SUPABASE_URL}/functions/v1/clever-worker`;
+const VERIFY_ENDPOINT = `${WORKER_BASE}/verify-donation`;
+const SEND_OTP_ENDPOINT = `${WORKER_BASE}/send-request-otp`;
+const VERIFY_OTP_ENDPOINT = `${WORKER_BASE}/verify-request-otp`;
+const PRESCRIPTION_BUCKET = 'prescriptions';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let donors = [];
 let requests = [];
 let qrScanner = null;
+let activeOtpRequestId = null;
+let activeOtpPhone = '';
 
 function showBanner(msg, type = 'success') {
   const b = document.getElementById('globalBanner');
@@ -671,6 +705,86 @@ async function stopQrScanner() {
   if (startBtn) startBtn.style.display = 'inline-block';
 }
 
+async function uploadPrescription(requestId, file) {
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const path = `${requestId}/${Date.now()}_${safeName}`;
+  const { error } = await db.storage
+    .from(PRESCRIPTION_BUCKET)
+    .upload(path, file, { upsert: false });
+
+  if (error) throw new Error('Prescription upload failed: ' + error.message);
+  return path;
+}
+
+async function sendRequestOtp(requestId, hospitalPhone) {
+  const res = await fetch(SEND_OTP_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`
+    },
+    body: JSON.stringify({ request_id: requestId, hospital_phone: hospitalPhone })
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || 'Failed to send OTP');
+  }
+}
+
+async function verifyRequestOtp() {
+  const otp = document.getElementById('otpInput').value.trim();
+  if (!activeOtpRequestId || otp.length < 4) {
+    showBanner('Enter the 6-digit OTP first.', 'error');
+    return;
+  }
+
+  const res = await fetch(VERIFY_OTP_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`
+    },
+    body: JSON.stringify({ request_id: activeOtpRequestId, otp })
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    showBanner('OTP verification failed: ' + (data.error || res.status), 'error');
+    return;
+  }
+
+  document.getElementById('otpBox').style.display = 'none';
+  document.getElementById('otpInput').value = '';
+  document.getElementById('requestForm').reset();
+  activeOtpRequestId = null;
+  activeOtpPhone = '';
+  await loadData();
+  showPage('admin');
+  showBanner(`Phone verified! Request status is now ${data.status}.`);
+}
+
+async function resendRequestOtp() {
+  if (!activeOtpRequestId || !activeOtpPhone) return;
+  try {
+    await sendRequestOtp(activeOtpRequestId, activeOtpPhone);
+    showBanner('A fresh OTP has been sent via WhatsApp.');
+  } catch (err) {
+    showBanner(err.message, 'error');
+  }
+}
+
+async function openPrescription(path) {
+  const { data, error } = await db.storage
+    .from(PRESCRIPTION_BUCKET)
+    .createSignedUrl(path, 300);
+  if (error || !data?.signedUrl) {
+    showBanner('Could not open prescription: ' + (error?.message || 'check bucket policy'), 'error');
+    return;
+  }
+  window.open(data.signedUrl, '_blank', 'noopener');
+}
+
 async function updateRequestStatus(id, newStatus, verified) {
   const { error } = await db
     .from('blood_requests')
@@ -695,7 +809,7 @@ async function loadData() {
     db.from('donors')
       .select('id,full_name,blood_group,gender,city,available,next_eligible_date,verification_status'),
     db.from('blood_requests')
-      .select('id,hospital_name,hospital_phone,blood_group,component_type,units,units_pledged,city,urgency,status,created_at')
+      .select('id,hospital_name,hospital_phone,blood_group,component_type,units,units_pledged,city,urgency,status,phone_verified,prescription_url,created_at')
       .order('created_at', { ascending: false })
   ]);
 
@@ -765,19 +879,28 @@ function renderAll() {
     ? requests.map(r => {
       const s = String(r.status || 'Pending').toLowerCase();
       const isAwaiting = r.status === 'Awaiting_Verification';
-      const actionBtns = isAwaiting
-        ? `<div class="action-row">
-             <button class="btn btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Pending',true)">Approve</button>
-             <button class="btn btn-secondary btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Cancelled',false)">Reject</button>
-           </div>`
+      const phoneBadge = r.phone_verified
+        ? '<span class="badge verified">OTP Verified</span>'
+        : '<span class="badge">OTP Pending</span>';
+      const rxBtn = r.prescription_url
+        ? `<button class="btn btn-secondary btn-sm" type="button" onclick="openPrescription('${escapeHTML(r.prescription_url)}')">View Prescription</button>`
         : '';
+      const approveBtns = isAwaiting
+        ? `<button class="btn btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Pending',true)">Approve</button>
+           <button class="btn btn-secondary btn-sm" type="button" onclick="updateRequestStatus('${escapeHTML(r.id)}','Cancelled',false)">Reject</button>`
+        : '';
+      const actionRow = (rxBtn || approveBtns)
+        ? `<div class="action-row">${rxBtn}${approveBtns}</div>`
+        : '';
+
       return `
         <div class="donor">
           <div>
             <strong>${escapeHTML(r.hospital_name)}</strong><br>
             <span>${escapeHTML(r.city)} · ${escapeHTML(r.component_type || 'Whole Blood')} · ${escapeHTML(r.units_pledged ?? 0)}/${escapeHTML(r.units)} unit(s) · ${escapeHTML(r.urgency)}${r.hospital_phone ? ' · ' + escapeHTML(r.hospital_phone) : ''}</span><br>
             <span class="badge ${s}">${escapeHTML(r.status || 'Pending').replace(/_/g, ' ')}</span>
-            ${actionBtns}
+            ${phoneBadge}
+            ${actionRow}
           </div>
           <span class="blood">${escapeHTML(r.blood_group)}</span>
         </div>
@@ -822,30 +945,67 @@ document.getElementById('donorForm').addEventListener('submit', async function(e
 
 document.getElementById('requestForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-  const request = {
-    hospital_name: document.getElementById('hospital').value.trim(),
-    hospital_phone: formatIndianPhone(document.getElementById('hphone').value),
-    hospital_address: document.getElementById('haddress').value.trim(),
-    blood_group: document.getElementById('rgroup').value,
-    component_type: document.getElementById('component').value,
-    units: Number(document.getElementById('units').value),
-    units_pledged: 0,
-    city: document.getElementById('rcity').value.trim(),
-    urgency: document.getElementById('urgency').value,
-    status: 'Awaiting_Verification',
-    verified_source: false
-  };
-
-  const { error } = await db.from('blood_requests').insert(request);
-  if (error) {
-    showBanner('Request failed: ' + error.message, 'error');
+  const fileInput = document.getElementById('prescriptionFile');
+  const file = fileInput.files?.[0];
+  if (!file) {
+    showBanner('Please attach a doctor prescription (image or PDF).', 'error');
     return;
   }
 
-  this.reset();
-  await loadData();
-  showPage('admin');
-  showBanner('Blood request submitted! Awaiting coordinator verification before broadcasting to donors.');
+  const submitBtn = document.getElementById('submitRequestBtn');
+  submitBtn.disabled = true;
+
+  try {
+    const requestPayload = {
+      hospital_name: document.getElementById('hospital').value.trim(),
+      hospital_phone: formatIndianPhone(document.getElementById('hphone').value),
+      hospital_address: document.getElementById('haddress').value.trim(),
+      blood_group: document.getElementById('rgroup').value,
+      component_type: document.getElementById('component').value,
+      units: Number(document.getElementById('units').value),
+      units_pledged: 0,
+      city: document.getElementById('rcity').value.trim(),
+      urgency: document.getElementById('urgency').value,
+      status: 'Awaiting_Verification',
+      verified_source: false,
+      phone_verified: false
+    };
+
+    const { data: created, error: insertErr } = await db
+      .from('blood_requests')
+      .insert(requestPayload)
+      .select('id')
+      .single();
+
+    if (insertErr || !created) {
+      throw new Error('Request failed: ' + (insertErr?.message || 'unknown error'));
+    }
+
+    const prescriptionPath = await uploadPrescription(created.id, file);
+    const { error: rxErr } = await db
+      .from('blood_requests')
+      .update({ prescription_url: prescriptionPath })
+      .eq('id', created.id);
+
+    if (rxErr) {
+      throw new Error('Failed to save prescription link: ' + rxErr.message);
+    }
+
+    await sendRequestOtp(created.id, requestPayload.hospital_phone);
+
+    activeOtpRequestId = created.id;
+    activeOtpPhone = requestPayload.hospital_phone;
+    document.getElementById('otpHint').textContent =
+      `Enter the 6-digit OTP sent to ${requestPayload.hospital_phone} via WhatsApp.`;
+    document.getElementById('otpBox').style.display = 'block';
+    document.getElementById('otpInput').focus();
+    await loadData();
+    showBanner('Prescription uploaded and OTP sent! Enter the 6-digit code below to verify.');
+  } catch (err) {
+    showBanner(err.message || 'Submission failed.', 'error');
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
 
 document.getElementById('verifyQrForm').addEventListener('submit', async function(e) {
