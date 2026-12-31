@@ -502,7 +502,7 @@
     <div class="card">
       <p class="section-label">LIFELINE DONOR NETWORK</p>
       <h2>Check eligible donor availability</h2>
-      <p>Individual donor profiles are hidden for privacy. To alert matched donors, submit a Blood Request or message our WhatsApp bot on <strong>9529740548</strong>.</p>
+      <p>Grouped by city and blood group for privacy. To alert matched donors, submit a Blood Request or message our WhatsApp bot on <strong>9529740548</strong>.</p>
 
       <div class="form-grid">
         <div>
@@ -827,12 +827,31 @@ function renderDonors() {
     (d.city || '').toLowerCase().includes(city)
   );
 
-  const labelGroup = group ? ` <strong>${escapeHTML(group)}</strong>` : '';
-  const labelCity = city ? ` in <strong>${escapeHTML(city)}</strong>` : '';
+  if (!list.length) {
+    document.getElementById('donorList').innerHTML = '<p>No matching eligible donors found.</p>';
+    return;
+  }
 
-  document.getElementById('donorList').innerHTML = list.length
-    ? `<div class="notice"><strong>${list.length} eligible donor(s)</strong>${labelGroup}${labelCity} match your search. For privacy, donor profiles are not listed—submit a <strong>Blood Request</strong> or message our WhatsApp bot (<strong>9529740548</strong>) to alert them.</div>`
-    : '<p>No matching eligible donors found.</p>';
+  const buckets = new Map();
+  for (const d of list) {
+    const key = `${d.blood_group}__${(d.city || 'Unknown').trim()}`;
+    buckets.set(key, (buckets.get(key) || 0) + 1);
+  }
+
+  document.getElementById('donorList').innerHTML = `
+    <div class="notice" style="margin-bottom:14px;">
+      <strong>${list.length} eligible donor(s)</strong> ready for WhatsApp coordination.
+    </div>
+    ${Array.from(buckets.entries()).map(([key, count]) => {
+      const [bg, c] = key.split('__');
+      return `
+        <div class="donor" style="padding:12px 16px;">
+          <div><strong>${escapeHTML(c)}</strong> · <span>${count} eligible donor(s)</span></div>
+          <span class="blood">${escapeHTML(bg)}</span>
+        </div>
+      `;
+    }).join('')}
+  `;
 }
 
 function renderAll() {
